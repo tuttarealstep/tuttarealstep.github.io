@@ -66,9 +66,9 @@ In V2 the network does its job. If I stop the training, most groups stay almost 
 
 In V3 I don't give them the right answer. Every fish gets a score from 0 to 1, for example for staying close without crashing. After 3,000 steps the two best survive. The script replaces the others, most of them with children that have some mutations.
 
-They should get better with time. I tested ten populations for 60 generations and the average best score went from 0.729 in the first ten generations to 0.739 in the last ten, so in my tests the evolution doesn't work.
+They should get better with time, but so far they barely do. I tested ten populations for 60 generations, and the average best score only went from 0.729 in the first ten generations to 0.739 in the last ten. That's a very small change, and I can't tell yet whether it's real progress or just chance.
 
-I'm not sure why yet. Maybe I gave them too much instinct at the start and they have little left to learn, or ten fish per group are too few. Next I want to try with random networks.
+I have two suspects. Maybe I gave them too much instinct at the start, so there is little left to learn. Or ten fish per group are too few to give evolution enough variety. Next I'll start from random networks: if those improve a lot, the first explanation becomes more likely..
 
 For now I left it on the site as it is. You can speed it up to x20, choose a fish and see its parents and mutations.
 
