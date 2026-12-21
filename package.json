@@ -1,0 +1,42 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "preview": "nuxt preview",
+    "paint": "node --env-file-if-exists=.env scripts/paint.ts",
+    "paint:examples": "node --env-file-if-exists=.env scripts/paint-examples.ts",
+    "typecheck": "nuxt typecheck && tsc -p scripts/tsconfig.json",
+    "postinstall": "nuxt prepare",
+    "test": "node --test \"tests/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@iconify-json/lucide": "^1.2.168",
+    "@nuxt/content": "^3.17.0",
+    "@nuxt/fonts": "^1.2.2",
+    "@nuxt/icon": "^2.6.5",
+    "@nuxtjs/color-mode": "^4.2.0",
+    "nuxt": "^4.7.1",
+    "nuxt-llms": "^0.3.3",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "^1.17.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.9",
+    "vue-tsc": "^3.4.4"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

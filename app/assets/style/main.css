@@ -1,0 +1,133 @@
+@import "tailwindcss" source("../../");
+@source "../../../modules/fish/runtime";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-serif: Georgia, serif;
+    --font-sans: "Manrope", sans-serif;
+    --font-mono: "IBM Plex Mono", monospace;
+    /* A hint of the painting's colour. */
+    --color-paper: color-mix(in oklab, light-dark(#faf9f6, #10121a), var(--color-accent) 4%);
+    --color-ink: light-dark(#161615, #f2f1ed);
+    --color-line: light-dark(#ccc, #363946);
+    --color-accent: light-dark(#254bff, #8facff);
+}
+
+@layer base {
+    :root {
+        color-scheme: light;
+    }
+
+    :root.dark {
+        color-scheme: dark;
+    }
+
+    [data-palette="pine"] {
+        --color-accent: light-dark(#146449, #77dfb2);
+    }
+
+    [data-palette="clay"] {
+        --color-accent: light-dark(#ab4020, #ffa278);
+    }
+
+    [data-palette="violet"] {
+        --color-accent: light-dark(#6936c8, #c6a3ff);
+    }
+
+    [data-palette="rose"] {
+        --color-accent: light-dark(#b0245c, #ff9dbd);
+    }
+
+    [data-palette="teal"] {
+        --color-accent: light-dark(#0a6675, #74dbe8);
+    }
+
+    [data-palette="amber"] {
+        --color-accent: light-dark(#875600, #f2c14e);
+    }
+
+    body {
+        @apply bg-paper text-ink text-[15px] leading-[normal] font-medium motion-safe:transition-colors;
+    }
+
+    a {
+        @apply hover:text-accent motion-safe:transition-colors;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :root {
+        scroll-behavior: smooth;
+    }
+
+    .magnetic {
+        translate: var(--mx, 0) var(--my, 0);
+        transition: translate 450ms cubic-bezier(0.2, 1.9, 0.45, 1), color 250ms;
+    }
+
+    :is(nav, footer) .magnetic {
+        position: relative;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 -5px;
+            height: 2px;
+            background: var(--color-accent);
+            transform-origin: right;
+            transform: scaleX(0);
+            transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        &:is(:hover, :focus-visible)::after {
+            transform-origin: left;
+            transform: scaleX(1);
+        }
+    }
+
+    :is(header, footer) .magnetic .iconify {
+        transition: translate 350ms;
+    }
+
+    :is(header, footer) .magnetic:is(:hover, :focus-visible) .iconify {
+        translate: 3px -3px;
+    }
+
+    @supports (animation-timeline: view()) {
+        .reveal {
+            animation: enter linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 100%;
+        }
+    }
+
+    .fade-enter-active,
+    .fade-leave-active {
+        transition: opacity 360ms, transform 450ms cubic-bezier(0.3, 0.75, 0.25, 1), filter 360ms;
+    }
+
+    .fade-enter-from {
+        opacity: 0;
+        transform: translateY(45px) skewY(-2deg);
+        filter: blur(8px);
+    }
+
+    /* Keep the anchor in its final position while Nuxt measures it. */
+    .fade-enter-from:has(#projects) {
+        transform: none;
+    }
+
+    .fade-leave-to {
+        opacity: 0;
+        transform: translateY(-28px) skewY(2deg);
+        filter: blur(6px);
+    }
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+}

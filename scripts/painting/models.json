@@ -1,0 +1,9 @@
+{
+  "default": {
+    "director": "google/gemini-3.1-flash-lite",
+    "painter": "meta/muse-image-2",
+    "reviewer": "google/gemini-3.1-flash-lite"
+  },
+  "holiday": {},
+  "byDate": {}
+}

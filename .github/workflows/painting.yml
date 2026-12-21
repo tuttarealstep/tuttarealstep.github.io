@@ -1,0 +1,56 @@
+name: Evening painting
+
+on:
+  schedule:
+    # Evening: paints the day's GitHub activity.
+    - cron: '15 20 * * *'
+    # Just after midnight in Rome: holidays, and the return to normal after them.
+    - cron: '10 0 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: evening-painting
+
+jobs:
+  paint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      updated: ${{ steps.publish.outputs.updated }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: master
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Check the pipeline before paying for a painting.
+      - run: npm test
+      - run: npm run paint -- --publish
+        env:
+          CALENDAR_ONLY: ${{ github.event.schedule == '10 0 * * *' }}
+          GH_TOKEN: ${{ github.token }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      - id: publish
+        run: |
+          git add app/art.json app/data/gallery.json public/painting.webp public/gallery scripts/painting/state.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update evening painting"
+          git push
+          echo "updated=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: paint
+    if: needs.paint.outputs.updated == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

@@ -1,0 +1,31 @@
+[
+  {
+    "date": "2026-12-21",
+    "focus": 0.74,
+    "alt": "An egg tempera painting of a textured copper space ship lifting off from a rocky moon before the rings of a gas giant and a waxing gibbous moon.",
+    "note": "The weathered copper hull of the ship rises from the pad to mark the finality of a release.",
+    "inspiration": [
+      "1 release",
+      "1 new project",
+      "1 merged pull request",
+      "1 opened pull request",
+      "2 pushes",
+      "Rust"
+    ],
+    "palette": "violet",
+    "effects": [
+      {
+        "type": "stars",
+        "intensity": 0.9,
+        "density": 0.8,
+        "speed": 0.5
+      },
+      {
+        "type": "embers",
+        "intensity": 0.6,
+        "density": 0.3,
+        "speed": 1.2
+      }
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+title: Stefano Valenzano - Software Engineer
+name: Stefano Valenzano
+description: I'm a software engineer and most of my recent projects are about AI. I build agents and assistants, apps that read documents or generate images, and the interfaces to use them.
+projects:
+  - name: Vue PDF.js
+    description: The standard PDF.js viewer, packaged as a Vue component.
+    language: Vue
+    url: https://github.com/tuttarealstep/vue-pdf.js
+  - name: Vetro
+    description: Liquid glass components for Rust desktop apps. A port of Liquid Glass UI to GPUI.
+    language: Rust
+    url: https://github.com/tuttarealstep/vetro
+  - name: T4lk Chat
+    description: A chat for different AI models, with branches, attachments and web search. Made for a hackathon.
+    language: Vue
+    url: https://github.com/tuttarealstep/T4lk-Chat
+  - name: neuralnetworkjs
+    description: A small neural network library from 2018. The fish on this site started here.
+    language: JavaScript
+    url: https://github.com/tuttarealstep/neuralnetworkjs

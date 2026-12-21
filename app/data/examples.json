@@ -1,0 +1,122 @@
+[
+  {
+    "id": "earth",
+    "name": "22 Apr · Earth Day",
+    "date": "2026-04-22",
+    "focus": 0.83,
+    "alt": "A landscape watercolor showing a large willow tree with glowing vines by a stream, with mountains and pink cherry blossoms under a blue sky.",
+    "note": "A tranquil willow and solitary heron reflect the serene beauty of the natural world on this Earth Day.",
+    "inspiration": [
+      "Earth Day"
+    ],
+    "palette": "pine",
+    "accent": {
+      "light": "#3d761e",
+      "dark": "#9fde7c"
+    },
+    "effects": [
+      {
+        "type": "petals",
+        "intensity": 0.9,
+        "density": 0.6,
+        "speed": 0.7
+      },
+      {
+        "type": "bubbles",
+        "intensity": 0.4,
+        "density": 0.2,
+        "speed": 0.5
+      }
+    ]
+  },
+  {
+    "id": "perseids",
+    "name": "10 Aug · San Lorenzo",
+    "date": "2026-08-10",
+    "focus": 0.78,
+    "alt": "A large, glowing, translucent, crystalline jellyfish sits on a rocky shoreline under a night sky filled with many bright, blue shooting stars.",
+    "note": "A glowing jellyfish illuminates the rocky shore as streaks of blue light rain down from the starry sky.",
+    "inspiration": [
+      "Night of the shooting stars"
+    ],
+    "palette": "teal",
+    "accent": {
+      "light": "#1f709e",
+      "dark": "#77bce4"
+    },
+    "effects": [
+      {
+        "type": "meteors",
+        "intensity": 0.9,
+        "density": 0.6,
+        "speed": 1.5
+      },
+      {
+        "type": "fireflies",
+        "intensity": 0.4,
+        "density": 0.3,
+        "speed": 0.5
+      }
+    ]
+  },
+  {
+    "id": "halloween",
+    "name": "31 Oct · Halloween",
+    "date": "2026-10-31",
+    "focus": 0.82,
+    "alt": "An impasto oil painting of a Victorian house atop a hill at night, with a large glowing moon and dark purple clouds in the sky.",
+    "note": "A looming Victorian manor radiates eerie warmth as carved jack-o'-lanterns light the path on this hollow eve.",
+    "inspiration": [
+      "Halloween"
+    ],
+    "palette": "amber",
+    "accent": {
+      "light": "#ad511f",
+      "dark": "#e79c74"
+    },
+    "effects": [
+      {
+        "type": "leaves",
+        "intensity": 0.7,
+        "density": 0.8,
+        "speed": 1.2
+      },
+      {
+        "type": "fireflies",
+        "intensity": 0.4,
+        "density": 0.3,
+        "speed": 0.5
+      }
+    ]
+  },
+  {
+    "id": "christmas",
+    "name": "25 Dec · Christmas",
+    "date": "2026-12-25",
+    "focus": 0.37,
+    "alt": "An impasto-style painting of a town square at night with snow-dusted mountains, stars, and a moon in the sky above a large decorated tree.",
+    "note": "A lone figure pauses in the moonlit square to admire the festive splendor of the towering Christmas tree.",
+    "inspiration": [
+      "Christmas"
+    ],
+    "palette": "amber",
+    "accent": {
+      "light": "#995d23",
+      "dark": "#e0ac7a"
+    },
+    "effects": [
+      {
+        "type": "snow",
+        "intensity": 0.9,
+        "density": 0.8,
+        "speed": 0.6
+      },
+      {
+        "type": "stars",
+        "intensity": 0.6,
+        "density": 0.3,
+        "speed": 0.5
+      }
+    ]
+  }
+]
