@@ -26,7 +26,7 @@ const effects = computed(() => {
       <span>Software Engineer</span>
     </div>
 
-    <figure class="relative w-[90vw] text-center md:w-[min(76vw,1550px,max(620px,160svh-370px))]">
+    <figure class="relative w-[90vw] text-center md:w-[min(76vw,1550px,max(620px,160svh-425px))]">
       <PaintingSurface
         :motion="motionEnabled"
         :src="imageUrl"
@@ -48,12 +48,23 @@ const effects = computed(() => {
         <p class="mx-auto mt-3 max-w-[58ch] text-sm leading-[1.55] text-balance text-ink/75">
           {{ art.note }}
         </p>
-        <NuxtLink
-          to="/gallery"
-          class="magnetic mt-2 inline-block p-2 font-mono text-xs text-ink/70 underline underline-offset-4"
-        >
-          All paintings
-        </NuxtLink>
+        <p class="mt-3 font-mono text-xs text-ink/70">
+          This painting changes with my GitHub activity.
+        </p>
+        <div class="flex justify-center gap-4 font-mono text-xs text-ink/70 underline underline-offset-4">
+          <NuxtLink
+            to="/blog/ai-generated-painting"
+            class="magnetic p-2"
+          >
+            How it works
+          </NuxtLink>
+          <NuxtLink
+            to="/gallery"
+            class="magnetic p-2"
+          >
+            All paintings
+          </NuxtLink>
+        </div>
       </figcaption>
     </figure>
 

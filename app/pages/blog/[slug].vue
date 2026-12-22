@@ -30,6 +30,7 @@ usePageSeo(page.value)
         </li>
       </ul>
     </template>
+    <FollowNote />
     <RelatedPosts :path="path" />
   </ContentArticle>
 </template>

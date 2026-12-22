@@ -36,8 +36,17 @@ const links = [
         {{ link.label }}
       </NuxtLink>
     </nav>
-    <div class="flex items-center gap-0.5 md:gap-4">
+    <div class="flex items-center gap-0.5 sm:gap-4">
       <ColorModeToggle />
+      <a
+        href="https://x.com/tuttarealstep"
+        class="magnetic hidden items-center gap-1 sm:flex"
+      >
+        X <Icon
+          name="lucide:arrow-up-right"
+          size="20"
+        />
+      </a>
       <a
         href="https://github.com/tuttarealstep"
         class="magnetic hidden items-center gap-1 sm:flex"
