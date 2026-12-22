@@ -1,6 +1,8 @@
 {
-  "checked": "2026-12-21T17:14:16.245Z",
+  "checked": "2026-12-22T20:21:07.563Z",
   "seen": [
+    "30972060659",
+    "30964604497",
     "29895129269",
     "29893883985",
     "23159777563",
@@ -12,6 +14,14 @@
     "20937582282"
   ],
   "recent": [
+    {
+      "date": "2026-12-22",
+      "season": "winter",
+      "moon": "full moon",
+      "holiday": null,
+      "medium": "atmospheric ink wash painting",
+      "world": "a train station in the rain"
+    },
     {
       "date": "2026-12-21",
       "season": "winter",

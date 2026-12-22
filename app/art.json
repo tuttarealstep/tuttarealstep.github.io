@@ -1,31 +1,25 @@
 {
-  "number": 1,
-  "title": "The Final Departure",
-  "date": "2026-12-21",
-  "focus": 0.74,
-  "alt": "An egg tempera painting of a textured copper space ship lifting off from a rocky moon before the rings of a gas giant and a waxing gibbous moon.",
-  "note": "The weathered copper hull of the ship rises from the pad to mark the finality of a release.",
+  "number": 2,
+  "title": "The Midnight Platform",
+  "date": "2026-12-22",
+  "focus": 0.37,
+  "alt": "A lone traveler with a suitcase walks on a platform under a large, vaulted blue train station roof at night under a bright, full moon.",
+  "note": "A lone traveler stands under the vaulted station roof, marking the quiet finality of a solitary commit.",
   "inspiration": [
-    "1 release",
-    "1 new project",
-    "1 merged pull request",
-    "1 opened pull request",
-    "2 pushes",
-    "Rust"
+    "1 push",
+    "TypeScript"
   ],
-  "palette": "violet",
+  "palette": "cobalt",
+  "accent": {
+    "light": "#2a6cbc",
+    "dark": "#79a9e1"
+  },
   "effects": [
     {
-      "type": "stars",
-      "intensity": 0.9,
-      "density": 0.8,
-      "speed": 0.5
-    },
-    {
-      "type": "embers",
-      "intensity": 0.6,
-      "density": 0.3,
-      "speed": 1.2
+      "type": "snow",
+      "intensity": 0.5,
+      "density": 0.4,
+      "speed": 0.6
     }
   ]
 }
