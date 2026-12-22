@@ -19,7 +19,8 @@ const clamp = (value: number, min = 0, max = 1) => Math.max(min, Math.min(max, v
 const sightRange = (genes: Genes) => Math.round(100 + 160 * genes[3])
 
 // A population consists of three islands. Only the first one is rendered.
-export function evolution(random = Math.random) {
+// The options exist for scripts/fish-experiment.ts: the site uses the defaults.
+export function evolution(random = Math.random, { instinct = true, selection = true } = {}) {
   let nextId = 1
   let steps = 0
   let history: HistoryEntry[] = []
@@ -35,7 +36,7 @@ export function evolution(random = Math.random) {
         layer[j] = layer[j]! * 2
       }
     }
-    for (let k = 0; k < 2; k++) {
+    for (let k = 0; instinct && k < 2; k++) {
       inputWeights[k * 13 + 2 + k] = 1.4
       inputWeights[(k + 2) * 13 + 6 + k] = 1.5
       inputWeights[(k + 4) * 13 + 8 + k] = 2
@@ -127,6 +128,13 @@ export function evolution(random = Math.random) {
     }
   }
 
+  function shuffle(group: unknown[]) {
+    for (let i = group.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [group[i], group[j]] = [group[j], group[i]]
+    }
+  }
+
   function select() {
     const ranked = groups.map(group =>
       [...group].sort((a, b) => b.score - a.score),
@@ -138,6 +146,9 @@ export function evolution(random = Math.random) {
       best: scores[0]!,
     })
     if (history.length > 60) history.shift()
+
+    // Without selection the scores are recorded, but chance picks who survives.
+    if (!selection) ranked.forEach(shuffle)
 
     // Per island: two elites survive unchanged, six children inherit a mixture
     // of two genomes (one child has a parent from the next island) and two

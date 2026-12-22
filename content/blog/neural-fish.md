@@ -1,6 +1,6 @@
 ---
 title: What the little fish learn
-description: The fish on this site have a small neural network each. I tested if they learn, and with evolution they don't.
+description: The fish on this site have a small neural network each. I tested if they learn, and with evolution they barely do.
 date: '2026-12-21'
 tags: [neural-networks, creative-coding, typescript, experiments]
 interactive: true
@@ -68,7 +68,24 @@ In V3 I don't give them the right answer. Every fish gets a score from 0 to 1, f
 
 They should get better with time, but so far they barely do. I tested ten populations for 60 generations, and the average best score only went from 0.729 in the first ten generations to 0.739 in the last ten. That's a very small change, and I can't tell yet whether it's real progress or just chance.
 
-I have two suspects. Maybe I gave them too much instinct at the start, so there is little left to learn. Or ten fish per group are too few to give evolution enough variety. Next I'll start from random networks: if those improve a lot, the first explanation becomes more likely..
+I have two suspects. Maybe I gave them too much instinct at the start, so there is little left to learn. Or ten fish per group are too few to give evolution enough variety.
+
+### Update, December 22
+
+The day after I published this article, Lume, my personal ChatGPT assistant, picked up the first suspect and ran the test on its own. It removed the connections I had set by hand, so the fish started from random networks. These are the averages of ten populations, without the pointer:
+
+| | First 10 generations | Last 10 generations |
+| --- | ---: | ---: |
+| Best score, with instinct | 0.729 | 0.739 |
+| Best score, without instinct | 0.702 | 0.719 |
+| Mean score, with instinct | 0.635 | 0.646 |
+| Mean score, without instinct | 0.618 | 0.647 |
+
+Without instinct they start worse, then the average fish catches up. The best fish still scores lower. So too much instinct doesn't seem to be the main reason for the slow progress.
+
+I repeated the test and got the same numbers. Then I added a group where chance decides who survives and who has children. Those fish didn't improve, and without instinct their mean score ended at 0.570 instead of 0.647. So selection does something, but slowly. Next I'll try bigger groups.
+
+The results of all the runs, also with a moving pointer, are in [this CSV](/articles/neural-fish/v3-ablation.csv){target="_blank"}.
 
 For now I left it on the site as it is. You can speed it up to x20, choose a fish and see its parents and mutations.
 

@@ -3,6 +3,7 @@
  *
  *   node scripts/fish-experiment.ts learning
  *   node scripts/fish-experiment.ts evolution
+ *   node scripts/fish-experiment.ts ablation [seed]
  */
 import { evolution, duration } from '../modules/fish/runtime/evolution.ts'
 import { school } from '../modules/fish/runtime/flock.ts'
@@ -111,28 +112,56 @@ function measureLearning() {
   for (const [name, values] of Object.entries(results)) console.log(name.padEnd(30), summary(values, name.startsWith('spread') ? 0 : 4))
 }
 
+/** Average scores of the visible group, in the first and in the last ten generations. */
+function evolve(seed: number, visitor: boolean, generations: number, options?: Parameters<typeof evolution>[1]) {
+  const population = evolution(seededRandom(seed), options)
+  for (let i = 0; i < generations * duration; i++) {
+    const pointer = { x: width * (0.5 + 0.32 * Math.cos(i * 0.013)), y: height * (0.5 + 0.34 * Math.sin(i * 0.0091)), burst: i % 160 < 14 }
+    population.tick(width, height, visitor ? pointer : null)
+  }
+  const { history } = population.snapshot()
+  const average = (entries: typeof history, key: 'mean' | 'best') => mean(entries.map(entry => entry[key]))
+  const [first, last] = [history.slice(0, 10), history.slice(-10)]
+  return {
+    mean: [average(first, 'mean'), average(last, 'mean')] as const,
+    best: [average(first, 'best'), average(last, 'best')] as const,
+  }
+}
+
 function measureEvolution(generations = 60) {
   const results: Record<string, number[]> = {}
   const record = (name: string, value: number) => (results[name] ??= []).push(value)
 
   for (const seed of seeds) {
     for (const visitor of [false, true]) {
-      const population = evolution(seededRandom(seed))
-      for (let i = 0; i < generations * duration; i++) {
-        const pointer = { x: width * (0.5 + 0.32 * Math.cos(i * 0.013)), y: height * (0.5 + 0.34 * Math.sin(i * 0.0091)), burst: i % 160 < 14 }
-        population.tick(width, height, visitor ? pointer : null)
-      }
-      const { history } = population.snapshot()
+      const scores = evolve(seed, visitor, generations)
       const label = visitor ? 'moving pointer' : 'no pointer'
       for (const key of ['mean', 'best'] as const) {
-        record(`${label}, ${key}, generations 1-10`, mean(history.slice(0, 10).map(entry => entry[key])))
-        record(`${label}, ${key}, generations 51-60`, mean(history.slice(-10).map(entry => entry[key])))
+        record(`${label}, ${key}, generations 1-10`, scores[key][0])
+        record(`${label}, ${key}, generations 51-60`, scores[key][1])
       }
     }
   }
   for (const [name, values] of Object.entries(results)) console.log(name.padEnd(42), summary(values, 3))
 }
 
+/** Prints a CSV with and without the hand-set connections, and with and without selection. */
+function measureAblation(onlySeed?: number, generations = 60) {
+  console.log('seed,pointer,instinct,parents,best_first_10,best_last_10,mean_first_10,mean_last_10')
+  for (const seed of onlySeed ? [onlySeed] : seeds) {
+    for (const visitor of [false, true]) {
+      for (const selection of [true, false]) {
+        for (const instinct of [true, false]) {
+          const { best, mean } = evolve(seed, visitor, generations, { instinct, selection })
+          const labels = [visitor ? 'moving' : 'none', instinct ? 'yes' : 'no', selection ? 'selected' : 'random']
+          console.log([seed, ...labels, ...[...best, ...mean].map(score => score.toFixed(9))].join(','))
+        }
+      }
+    }
+  }
+}
+
 if (process.argv[2] === 'learning') measureLearning()
 else if (process.argv[2] === 'evolution') measureEvolution()
-else console.log('Usage: node scripts/fish-experiment.ts learning | evolution')
+else if (process.argv[2] === 'ablation') measureAblation(Number(process.argv[3]))
+else console.log('Usage: node scripts/fish-experiment.ts learning | evolution | ablation [seed]')
