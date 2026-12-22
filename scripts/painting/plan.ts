@@ -6,7 +6,7 @@ const REMEMBERED_PAINTINGS = 8
 
 /** What has already been painted, saved in state.json. */
 export type History = {
-  /** When GitHub was last checked for a painting, and the events seen by then. */
+  /** When GitHub was last checked for a painting, and the events of the day before it. */
   checked: string | null
   seen: string[]
   /** The last published scenes, newest first. */
@@ -68,7 +68,8 @@ export function planPainting(events: GitHubEvent[], history: History, now: Date)
   const { worlds: _worlds, ...details } = scene
   const historyWith = (world: string): History => ({
     checked: now.toISOString(),
-    seen: events.map(event => event.id),
+    // Older events are left out by the date, see newEvents.
+    seen: events.filter(event => Date.parse(event.created_at) >= now.getTime() - DAY).map(event => event.id),
     recent: [{ ...details, world }, ...history.recent].slice(0, REMEMBERED_PAINTINGS),
   })
   return { scene, events: fresh, historyWith }

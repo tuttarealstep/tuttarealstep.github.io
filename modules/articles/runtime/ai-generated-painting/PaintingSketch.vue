@@ -39,7 +39,7 @@ function eventsOf(type: string, count: number, action?: string): GitHubEvent[] {
   // Italy is one hour ahead of UTC on this winter day.
   const createdAt = new Date(Date.UTC(2026, 11, 21, hour.value - 1)).toISOString()
   return Array.from({ length: count }, (_, number) => ({
-    id: type + number, type, created_at: createdAt, repo: { name: 'example' }, payload: { action, number },
+    id: type + number, type, public: true, created_at: createdAt, repo: { name: 'example' }, payload: { action, number },
   }))
 }
 

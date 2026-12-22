@@ -2,7 +2,7 @@
 
 The personal website of [Stefano Valenzano](https://stefanovalenzano.info) (tuttarealstep). *Code is art.*
 
-- The painting on the home page follows public GitHub activity and the calendar. It also sets the colours and effects of the site. [How it works](https://stefanovalenzano.info/blog/ai-generated-painting/)
+- The painting on the home page follows my GitHub activity and the calendar. It also sets the colours and effects of the site. [How it works](https://stefanovalenzano.info/blog/ai-generated-painting/)
 - Ten fish swim on every page, each with its own neural network running in the browser. [What they learn](https://stefanovalenzano.info/blog/neural-fish/)
 - Every page also exists as Markdown, with `llms.txt` and an RSS feed.
 
@@ -95,6 +95,8 @@ One step writes the scene, a second one paints it and a third reviews the result
 
 To paint locally, copy `.env.example` to `.env` and add your `OPENROUTER_API_KEY`.
 
+Private activity needs a fine-grained personal token with access to all repositories and only the "Metadata: read" permission. It cannot read the code. The workflow reads it from the `ACTIVITY_TOKEN` secret, and locally it is `GH_TOKEN` in `.env`. Without it the painting follows public activity only. From private repositories come the kind, number and time of the events, and the languages. Their releases and creation are left out.
+
 | Command | What it does | Cost |
 | --- | --- | --- |
 | `npm run paint` | Shows today's plan | Free |
@@ -109,7 +111,7 @@ To paint locally, copy `.env.example` to `.env` and add your `OPENROUTER_API_KEY
 The files in `scripts/painting/`, in the order they are used:
 
 1. `calendar.ts` chooses the holiday, technique and moon phase, and proposes three places. Add dates and places here.
-2. `github.ts` reads the public events, and `activity.ts` turns them into things to paint. Each kind of activity has a symbol and each language a material. Repository names never reach the models.
+2. `github.ts` reads the events, and `activity.ts` turns them into things to paint. Each kind of activity has a symbol and each language a material. Repository names never reach the models.
 3. `plan.ts` decides whether today needs a new painting. It remembers the last eight in `state.json` to avoid repeating itself.
 4. `direction.ts` holds the prompt, where the model also chooses one of the places, and checks the answer before the image is paid for.
 5. `review.ts` checks the finished painting. The model that describes it also chooses the colour and the effects of the site, and `style.ts` takes the exact shade from the image. First a model describes it without knowing what was asked, then the description is compared with the request. The title, the caption, the alternative text and the crop on phones (`focus`) come from here.

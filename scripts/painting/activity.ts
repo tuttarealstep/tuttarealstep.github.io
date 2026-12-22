@@ -1,7 +1,9 @@
-/** The fields used from GitHub's public events API. */
+/** The fields used from GitHub's events API. */
 export type GitHubEvent = {
   id: string
   type: string
+  /** False in private repositories. */
+  public: boolean
   created_at: string
   repo: { name: string }
   payload?: { action?: string, ref_type?: string, number?: number }
@@ -18,6 +20,8 @@ type Kind = {
   /** What the painter can turn it into. */
   symbol: string
   matches: (event: GitHubEvent) => boolean
+  /** Private ones stay out: they would announce something not public yet. */
+  publicOnly?: true
 }
 
 const isPull = (event: GitHubEvent, action: string) =>
@@ -30,6 +34,7 @@ const kinds: Kind[] = [
     many: 'releases',
     symbol: 'a departure: a ship leaving harbour, a spaceship taking off, a balloon lifting off, a flock of birds taking flight',
     matches: event => event.type === 'ReleaseEvent',
+    publicOnly: true,
   },
   {
     one: 'new project',
@@ -37,6 +42,7 @@ const kinds: Kind[] = [
     symbol: 'a beginning: an open gate, a sprout, the first lit window',
     matches: event => event.type === 'PublicEvent'
       || (event.type === 'CreateEvent' && event.payload?.ref_type === 'repository'),
+    publicOnly: true,
   },
   {
     one: 'merged pull request',
@@ -76,6 +82,11 @@ const kinds: Kind[] = [
   },
 ]
 
+/** Leaves out what has no symbol, such as a new branch, and the private events that must stay private. */
+export function isPaintable(event: GitHubEvent) {
+  return kinds.some(({ matches, publicOnly }) => matches(event) && (event.public || !publicOnly))
+}
+
 /** A material or colour for the main language, so projects leave a trace. */
 const materials: Record<string, string> = {
   'Rust': 'weathered copper and oxidised iron',
@@ -108,8 +119,8 @@ function mostCommon<T>(items: T[]) {
 }
 
 function paceOf(eventCount: number) {
-  if (eventCount <= 2) return 'calm'
-  return eventCount <= 8 ? 'steady' : 'intense'
+  if (eventCount <= 4) return 'calm'
+  return eventCount <= 20 ? 'steady' : 'intense'
 }
 
 /** GitHub can report the same pull request action twice. */

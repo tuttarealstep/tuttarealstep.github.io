@@ -9,6 +9,7 @@ const event = {
   id: '1',
   repo: { name: 'hidden' },
   type: 'PullRequestEvent',
+  public: true,
   created_at: now.toISOString(),
 }
 

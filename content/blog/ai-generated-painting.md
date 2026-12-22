@@ -20,7 +20,9 @@ I still like that idea, so I kept the page and the sentence. I replaced the pain
 
 ## A new painting
 
-Every evening a GitHub Action reads my public activity. If it finds something new, it generates a new painting. It also makes one for some holidays, like Christmas or Halloween.
+Every evening a GitHub Action reads my GitHub activity. If it finds something new, it generates a new painting. It also makes one for some holidays, like Christmas or Halloween.
+
+At first it read only my public activity, but most of my work is in private repositories, so now it counts that too. From those it takes what I did, when and in which language, for example three pushes in the evening in TypeScript. The names of the repositories never go to the models.
 
 ## From commits to a painting
 
