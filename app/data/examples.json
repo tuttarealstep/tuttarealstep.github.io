@@ -2,6 +2,7 @@
   {
     "id": "earth",
     "name": "22 Apr · Earth Day",
+    "title": "The Willow and the Heron",
     "date": "2026-04-22",
     "focus": 0.83,
     "alt": "A landscape watercolor showing a large willow tree with glowing vines by a stream, with mountains and pink cherry blossoms under a blue sky.",
@@ -32,6 +33,7 @@
   {
     "id": "perseids",
     "name": "10 Aug · San Lorenzo",
+    "title": "Jellyfish Under the Meteors",
     "date": "2026-08-10",
     "focus": 0.78,
     "alt": "A large, glowing, translucent, crystalline jellyfish sits on a rocky shoreline under a night sky filled with many bright, blue shooting stars.",
@@ -62,6 +64,7 @@
   {
     "id": "halloween",
     "name": "31 Oct · Halloween",
+    "title": "The House on the Hill",
     "date": "2026-10-31",
     "focus": 0.82,
     "alt": "An impasto oil painting of a Victorian house atop a hill at night, with a large glowing moon and dark purple clouds in the sky.",
@@ -92,6 +95,7 @@
   {
     "id": "christmas",
     "name": "25 Dec · Christmas",
+    "title": "The Tree in the Square",
     "date": "2026-12-25",
     "focus": 0.37,
     "alt": "An impasto-style painting of a town square at night with snow-dusted mountains, stars, and a moon in the sky above a large decorated tree.",

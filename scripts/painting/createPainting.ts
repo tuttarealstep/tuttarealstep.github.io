@@ -69,7 +69,7 @@ export async function createPainting(
     if (!result.review.approved) console.log('Kept despite:', result.review.problem)
   }
 
-  const { alt, note, subjectLeft, subjectRight, palette, effects } = result.review
+  const { title, alt, note, subjectLeft, subjectRight, palette, effects } = result.review
   const accent = await accentFrom(result.webp, palette)
   const focus = focusOn(subjectLeft, subjectRight)
   return {
@@ -77,6 +77,6 @@ export async function createPainting(
     world,
     subject,
     imagePrompt: result.imagePrompt,
-    art: { date: brief.date, focus, alt, note, inspiration: inspirationOf(brief), palette, ...(accent && { accent }), effects },
+    art: { title, date: brief.date, focus, alt, note, inspiration: inspirationOf(brief), palette, ...(accent && { accent }), effects },
   }
 }

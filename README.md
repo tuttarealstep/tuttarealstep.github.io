@@ -112,14 +112,14 @@ The files in `scripts/painting/`, in the order they are used:
 2. `github.ts` reads the public events, and `activity.ts` turns them into things to paint. Each kind of activity has a symbol and each language a material. Repository names never reach the models.
 3. `plan.ts` decides whether today needs a new painting. It remembers the last eight in `state.json` to avoid repeating itself.
 4. `direction.ts` holds the prompt, where the model also chooses one of the places, and checks the answer before the image is paid for.
-5. `review.ts` checks the finished painting. The model that describes it also chooses the colour and the effects of the site, and `style.ts` takes the exact shade from the image. First a model describes it without knowing what was asked, then the description is compared with the request. The caption, the alternative text and the crop on phones (`focus`) come from here.
+5. `review.ts` checks the finished painting. The model that describes it also chooses the colour and the effects of the site, and `style.ts` takes the exact shade from the image. First a model describes it without knowing what was asked, then the description is compared with the request. The title, the caption, the alternative text and the crop on phones (`focus`) come from here.
 6. `createPainting.ts` puts the steps together and converts the image to WebP.
 
 The models are in `models.json`. `byDate` can change them for a single day.
 
 ### Where it goes
 
-The current painting is `public/painting.webp`, with its data in `app/art.json`. Each published one also leaves a copy in `public/gallery/` and an entry in `app/data/gallery.json`.
+The current painting is `public/painting.webp`, with its data in `app/art.json`. Each published one also leaves a copy in `public/gallery/` and an entry in `app/data/gallery.json`, with its number in the collection.
 
 Any painting can be opened on the home page with its own style, for example `/?preview=2026-12-21`. The examples have names: `earth`, `perseids`, `halloween` and `christmas`.
 
@@ -142,7 +142,7 @@ The second one takes about a minute.
 
 To add a palette, extend `colorsPalette` in `app/shared/atmosphere.ts` and add its `[data-palette]` selector to the CSS and its hue to `scripts/painting/style.ts`. To add an effect, extend `effectNames` in the same file and draw it in `AmbientEffects.vue`.
 
-**Effects.** They start after the page has loaded and follow the system's reduced motion setting. With reduced motion, the still painting and its caption remain.
+**Effects.** They start after the page has loaded and follow the system's reduced motion setting. With reduced motion, the still painting and its label remain. A click on either turns the painting around and shows its back (`PaintingBack.vue`).
 
 | File | Effect |
 | --- | --- |

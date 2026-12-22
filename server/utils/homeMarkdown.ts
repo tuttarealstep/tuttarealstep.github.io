@@ -11,7 +11,7 @@ export async function homeMarkdown(event: H3Event) {
     '# ' + home.title,
     home.description,
     `[Portfolio](${siteUrl}) · [GitHub](https://github.com/tuttarealstep) · [X](https://x.com/tuttarealstep)`,
-    '## Current painting · ' + art.date,
+    `## Current painting: ${art.title} · ${art.date}`,
     `![${art.alt}](${siteUrl}painting.webp)`,
     art.note,
     '## Selected projects',

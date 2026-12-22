@@ -95,7 +95,7 @@ export function startPointerFlow(
     const now = performance.now()
     const target = event.target
     if (target instanceof Element) {
-      limit = target.closest('.kinetic, [data-fish-monitor], [data-fish-controls]')
+      limit = target.closest('.kinetic, [data-fish-monitor], [data-fish-controls], [data-painting-back]')
         ? 0
         : target.closest('a, button') ? 5 : DISPLACEMENT_SCALE
     }

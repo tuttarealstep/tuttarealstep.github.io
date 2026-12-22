@@ -44,7 +44,7 @@ onBeforeUnmount(disposeRipple)
 
 <template>
   <div
-    class="relative h-[min(52svh,100vw)] w-full motion-safe:cursor-crosshair overflow-hidden bg-[#182e51] shadow-[0_16px_30px_-20px_#211d1990] md:h-auto md:aspect-[1.88]"
+    class="relative h-[min(52svh,100vw)] w-full cursor-pointer overflow-hidden bg-[#182e51] shadow-[0_16px_30px_-20px_#211d1990] md:h-auto md:aspect-[1.88]"
     @pointermove="addWave"
     @pointerdown="addWave"
   >

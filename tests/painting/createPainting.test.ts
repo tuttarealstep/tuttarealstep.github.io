@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import sharp from 'sharp'
 import { chooseScene } from '../../scripts/painting/calendar.ts'
 import { createPainting, focusOn, selectModels } from '../../scripts/painting/createPainting.ts'
+import { numberFor } from '../../scripts/painting/gallery.ts'
 import { parseDirection } from '../../scripts/painting/direction.ts'
 import { createOpenRouter, type Fetch } from '../../scripts/painting/openrouter.ts'
 import { parseLook, parseVerdict } from '../../scripts/painting/review.ts'
@@ -21,7 +22,7 @@ const look = {
   palette: 'clay',
   effects: [snow],
 }
-const verdict = { approved: true, problem: '', note: 'Winter light' }
+const verdict = { approved: true, problem: '', title: 'Two Hills', note: 'Winter light' }
 const png = await sharp({
   create: { width: 160, height: 90, channels: 3, background: '#ab4020' },
 }).png().toBuffer()
@@ -68,6 +69,7 @@ test('an approved painting becomes a WebP described by its reviewer', async () =
   assert.ok(comparison.includes(direction.subject) && comparison.includes(look.subject))
 
   assert.deepEqual(painting.art, {
+    title: verdict.title,
     date: '2026-12-25',
     focus: 0.5,
     alt: look.alt,
@@ -142,9 +144,16 @@ test('the review needs a verdict, plain descriptions and a subject inside the im
     assert.throws(() => parseLook(JSON.stringify({ ...look, ...changes })))
   }
   assert.deepEqual(parseVerdict(JSON.stringify(verdict)), verdict)
-  for (const changes of [{ approved: 'yes' }, { note: '' }, { note: '<b>Winter</b>' }]) {
+  for (const changes of [{ approved: 'yes' }, { note: '' }, { title: '' }, { note: '<b>Winter</b>' }]) {
     assert.throws(() => parseVerdict(JSON.stringify({ ...verdict, ...changes })))
   }
+})
+
+test('a new painting takes the next number and a repainted day keeps its own', () => {
+  const entries = [{ date: '2026-12-22', number: 2 }, { date: '2026-12-21', number: 1 }]
+  assert.equal(numberFor('2026-12-24', entries), 3)
+  assert.equal(numberFor('2026-12-21', entries), 1)
+  assert.equal(numberFor('2026-12-21', []), 1)
 })
 
 test('the mobile crop follows the subject and stays inside the painting', () => {

@@ -1,6 +1,6 @@
 title: Stefano Valenzano - Software Engineer
 name: Stefano Valenzano
-description: I'm a software engineer from Italy and I've been building software since 2018. These days I work on AI agents, apps that read documents, and the infrastructure behind them. In my spare time I experiment a lot with AI, and also with generative art and new ways to interact with computers.
+description: I'm a software engineer from Italy and I've been writing code since I was a kid. At work I mainly integrate AI into existing software and business processes. I build apps that read documents or generate images, agents that carry out long tasks, and the infrastructure behind them. In my spare time I experiment a lot with AI and new ways to interact with computers.
 projects:
   - name: Vue PDF.js
     description: The standard PDF.js viewer, packaged as a Vue component.

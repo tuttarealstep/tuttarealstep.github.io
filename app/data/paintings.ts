@@ -4,6 +4,9 @@ import published from './gallery.json'
 
 export interface Painting {
   date?: string
+  /** Its position in the collection. The examples have none. */
+  number?: number
+  title: string
   name?: string
   id?: string
   /** File under public/. Only previews have one. */

@@ -52,8 +52,7 @@ async function today(publish: boolean) {
 
   const { webp, art, world } = await paint(brief)
   await writeFile(PAINTING_FILE, webp)
-  await writeJson(ART_FILE, art)
-  await addToGallery(webp, art)
+  await writeJson(ART_FILE, await addToGallery(webp, art))
   await writeJson(STATE_FILE, plan.historyWith(world))
 }
 

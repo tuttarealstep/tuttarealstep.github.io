@@ -13,10 +13,10 @@ export type Look = Style & {
   subjectRight: number
 }
 
-export type Verdict = { approved: boolean, problem: string, note: string }
+export type Verdict = { approved: boolean, problem: string, title: string, note: string }
 
 // Slightly above the lengths requested in the prompts, since models overshoot.
-const maxLengths = { alt: 180, subject: 220, occasion: 160, defects: 300, problem: 300, note: 135 }
+const maxLengths = { alt: 180, subject: 220, occasion: 160, defects: 300, problem: 300, title: 60, note: 135 }
 
 /** Says nothing about the request: a model that knows it sees it in the image too. */
 const lookPrompt = `Describe this painting for someone who cannot see it. Report only what is visible. If an object is unclear, say what it looks like and do not guess what it was meant to be.
@@ -45,6 +45,7 @@ Description: ${JSON.stringify({ scene: look.alt, subject: look.subject, occasion
 Answer in English as JSON with exactly these fields:
 - approved: false only if there are defects, ${brief.holiday ? `if nothing described belongs to ${brief.holiday}` : 'if nothing described resembles the requested subject'}, or if the request names a clear event, such as a meteor shower, that the description never mentions. The subject does not have to be the first thing described. Ignore everything else: numbers, colours, materials, place, movement and extra details.
 - problem: if rejected, one instruction for the painter that would fix it. Otherwise an empty string.
+- title: the title on its museum label, from 2 to 5 words in title case, like "The Final Departure". Take it from what is described. No numbers, quotes, final period or words about GitHub and code.
 - note: one vivid sentence of at most 115 characters linking the subject, as it was described, to ${link}. It is a caption for visitors: name only things that are in the description, and never criticize the painting, mention the request or judge the work on GitHub. Never invent counts, numbers or versions, never call the activity digital, and do not write in the first person.`
 }
 
@@ -85,8 +86,8 @@ export function parseLook(json: string): Look {
 export function parseVerdict(json: string): Verdict {
   const input = JSON.parse(json) ?? {}
   if (typeof input.approved !== 'boolean') throw Error('Invalid approval')
-  const verdict = { approved: input.approved, problem: parseText(input, 'problem'), note: parseText(input, 'note') }
-  if (!verdict.note) throw Error('Missing note')
+  const verdict = { approved: input.approved, problem: parseText(input, 'problem'), title: parseText(input, 'title'), note: parseText(input, 'note') }
+  if (!verdict.title || !verdict.note) throw Error('Missing title or note')
   return verdict
 }
 

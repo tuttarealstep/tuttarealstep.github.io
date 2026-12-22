@@ -7,6 +7,8 @@ I'm Stefano Valenzano, a software engineer from Italy. Online I'm usually tuttar
 
 I like to start things from scratch, to understand how they work and what's behind them. I work on frontend, backend and infrastructure.
 
+I've been writing code since I was a kid. I was still one when I made my first big project, [MyCMS](https://github.com/tuttarealstep/MyCMS), a CMS in PHP.
+
 ## AI
 
 Most of my recent projects use AI. At work I mainly integrate it into existing software and business processes. I've built agents that carry out long tasks, apps that read documents and extract data from them, and systems where several agents use external tools and work together.

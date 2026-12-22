@@ -40,10 +40,10 @@ const { baseURL } = useRuntimeConfig().app
             decoding="async"
             class="aspect-[800/438] w-full rounded-sm border border-line"
           >
-          <time
-            :datetime="painting.date"
-            class="mt-4 inline-block font-mono text-xs tracking-widest underline-offset-4 group-hover:underline"
-          >{{ painting.date }}</time>
+          <PaintingLabel
+            :painting="painting"
+            class="mt-4 underline-offset-4 group-hover:underline"
+          />
           <p class="mt-2 text-sm leading-[1.55] text-ink/75">
             {{ painting.note }}
           </p>

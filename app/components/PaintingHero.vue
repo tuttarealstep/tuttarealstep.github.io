@@ -6,6 +6,40 @@ defineProps<{ name: string }>()
 const art = usePainting()
 const motionEnabled = useMotionEnabled()
 
+// A click turns the painting around, to read the label on its back.
+const turned = ref(false)
+// The back and its textures load when the browser is idle.
+const backReady = ref(false)
+onMounted(() => onNuxtReady(() => backReady.value = true))
+
+function turn() {
+  turned.value = !turned.value && backReady.value
+}
+
+/** Selecting text on the label also makes clicks, which must not turn the painting. */
+function turnUnlessSelecting(event: MouseEvent) {
+  // A touch selects with a long press, so a tap on the label can still turn it.
+  const isTouch = event instanceof PointerEvent && event.pointerType === 'touch'
+  const onLabel = event.target instanceof Element && event.target.closest('[data-painting-label]')
+  if (onLabel && !isTouch) return
+  if (!window.getSelection()?.toString()) turn()
+}
+
+watch(art, () => turned.value = false)
+watch(turned, (isTurned, _, onCleanup) => {
+  if (!isTurned) return
+  const controller = new AbortController()
+  const { signal } = controller
+  const startY = window.scrollY
+  window.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') turned.value = false
+  }, { signal })
+  window.addEventListener('scroll', () => {
+    if (Math.abs(window.scrollY - startY) > window.innerHeight / 3) turned.value = false
+  }, { signal, passive: true })
+  onCleanup(() => controller.abort())
+})
+
 const { baseURL } = useRuntimeConfig().app
 const imageUrl = computed(() => baseURL + (art.value.image ?? 'painting.webp?v=' + art.value.date))
 
@@ -26,44 +60,82 @@ const effects = computed(() => {
       <span>Software Engineer</span>
     </div>
 
-    <figure class="relative w-[90vw] text-center md:w-[min(76vw,1550px,max(620px,160svh-425px))]">
-      <PaintingSurface
-        :motion="motionEnabled"
-        :src="imageUrl"
-        :alt="art.alt"
-        :focus="art.focus"
-      />
-      <figcaption class="mt-6">
-        <NuxtLink
-          to="/blog/ai-generated-painting"
-          class="magnetic group relative inline-block font-serif text-[38px] font-normal tracking-[-0.055em] italic"
+    <!-- Fades the rest of the page while the back is showing. -->
+    <div
+      class="fixed inset-0 z-10 bg-paper/80 transition-opacity duration-700"
+      :class="{ 'pointer-events-none opacity-0': !turned }"
+      @click="turned = false"
+    />
+
+    <figure
+      class="relative w-[90vw] text-center md:w-[min(76vw,1550px,max(620px,160svh-370px))]"
+      :class="{ 'z-11': turned }"
+    >
+      <div class="stage">
+        <div
+          class="canvas relative cursor-pointer"
+          :class="{ turned }"
+          @click="turnUnlessSelecting"
         >
-          <Icon
-            name="lucide:sparkle"
-            size="21"
-            class="absolute top-3 -left-8 text-accent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-125 motion-safe:group-hover:rotate-180 motion-safe:group-focus-visible:rotate-180 motion-safe:group-focus-visible:scale-125"
+          <PaintingSurface
+            class="front"
+            :motion="motionEnabled"
+            :src="imageUrl"
+            :alt="art.alt"
+            :focus="art.focus"
+            :inert="turned"
           />
-          Code is art<span class="text-accent">.</span>
-        </NuxtLink>
-        <p class="mx-auto mt-3 max-w-[58ch] text-sm leading-[1.55] text-balance text-ink/75">
-          {{ art.note }}
-        </p>
-        <p class="mt-3 font-mono text-xs text-ink/70">
-          This painting changes with my GitHub activity.
-        </p>
-        <div class="flex justify-center gap-4 font-mono text-xs text-ink/70 underline underline-offset-4">
+          <template v-if="backReady">
+            <i class="edge left-0" />
+            <i class="edge right-0" />
+            <LazyPaintingBack
+              id="painting-back"
+              class="back absolute inset-0"
+              :painting="art"
+              :inert="!turned"
+            />
+          </template>
+        </div>
+      </div>
+      <figcaption>
+        <button
+          type="button"
+          class="mt-3.5 ml-auto block cursor-pointer text-right hover:text-accent lg:absolute lg:right-0 lg:max-w-[30%]"
+          aria-controls="painting-back"
+          :aria-expanded="turned"
+          @click="turn"
+        >
+          <PaintingLabel :painting="art" />
+        </button>
+        <div class="pt-3.5">
           <NuxtLink
             to="/blog/ai-generated-painting"
-            class="magnetic p-2"
+            class="magnetic group relative inline-block font-serif text-[38px] font-normal tracking-[-0.055em] italic"
           >
-            How it works
+            <Icon
+              name="lucide:sparkle"
+              size="21"
+              class="absolute top-3 -left-8 text-accent motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-125 motion-safe:group-hover:rotate-180 motion-safe:group-focus-visible:rotate-180 motion-safe:group-focus-visible:scale-125"
+            />
+            Code is art<span class="text-accent">.</span>
           </NuxtLink>
-          <NuxtLink
-            to="/gallery"
-            class="magnetic p-2"
-          >
-            All paintings
-          </NuxtLink>
+          <p class="mt-3 text-sm leading-[1.55] text-ink/75">
+            This painting evolves with my GitHub activity.
+          </p>
+          <div class="mt-1 flex justify-center gap-4 font-mono text-xs text-ink/70 underline underline-offset-4">
+            <NuxtLink
+              to="/blog/ai-generated-painting"
+              class="magnetic p-2"
+            >
+              How it works
+            </NuxtLink>
+            <NuxtLink
+              to="/gallery"
+              class="magnetic inline-flex items-center gap-1 p-2"
+            >
+              View collection <Icon name="lucide:arrow-up-right" />
+            </NuxtLink>
+          </div>
         </div>
       </figcaption>
     </figure>
@@ -95,8 +167,50 @@ const effects = computed(() => {
 </template>
 
 <style scoped>
+.back { opacity: 0; }
+.turned .back { opacity: 1; }
+.front, .back { transition: opacity 300ms; }
+.turned .front { opacity: 0; }
+.edge { display: none; }
+
 @media (prefers-reduced-motion: no-preference) {
   .scroll-arrow { animation: bob 2.4s infinite; }
+
+  /* With motion the painting turns in space instead of fading. */
+  .stage { perspective: 2400px; }
+
+  .canvas {
+    --depth: clamp(16px, 2.4vw, 32px);
+    --turn: 1200ms cubic-bezier(0.45, 0.05, 0.15, 1);
+    transform-style: preserve-3d;
+    transform-origin: 50% 50% calc(var(--depth) / -2);
+    transition: transform var(--turn);
+  }
+
+  .canvas.turned { transform: rotateY(180deg); }
+
+  .canvas :is(.front, .back) {
+    opacity: 1;
+    backface-visibility: hidden;
+    transition: filter var(--turn);
+  }
+
+  .back { transform: translateZ(calc(var(--depth) * -1)) rotateY(180deg); }
+
+  /* Each side gets darker as it turns away from the light. */
+  .turned .front, .canvas:not(.turned) .back { filter: brightness(0.35); }
+
+  /* The canvas wrapped around the sides gives the painting its thickness. */
+  .edge {
+    display: block;
+    position: absolute;
+    inset-block: 0;
+    width: var(--depth);
+    background: linear-gradient(90deg, #0003, #0007), url("~/assets/painting/linen.webp") 0 0 / 320px;
+  }
+
+  .edge.left-0 { transform-origin: left; transform: rotateY(90deg); }
+  .edge.right-0 { transform-origin: right; transform: rotateY(-90deg); }
 
   figure {
     animation: reveal 720ms ease-out both;
