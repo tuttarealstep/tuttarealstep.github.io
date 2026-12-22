@@ -24,7 +24,7 @@ const { baseURL } = useRuntimeConfig().app
 
     <ul class="grid gap-x-8 gap-y-12 md:grid-cols-2">
       <li
-        v-for="painting in gallery"
+        v-for="(painting, index) in gallery"
         :key="painting.date"
       >
         <NuxtLink
@@ -36,7 +36,7 @@ const { baseURL } = useRuntimeConfig().app
             :alt="painting.alt"
             width="800"
             height="438"
-            loading="lazy"
+            :loading="index < 2 ? 'eager' : 'lazy'"
             decoding="async"
             class="aspect-[800/438] w-full rounded-sm border border-line"
           >

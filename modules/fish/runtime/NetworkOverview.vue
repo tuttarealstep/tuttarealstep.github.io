@@ -11,10 +11,25 @@ const { overview, version } = useMonitor()
 const grid = useTemplateRef<HTMLElement>('grid')
 const layers = computed(() => describeLayers(version.value))
 
+let frame = 0
+let next = 0
+let remaining = 0
+
+/** Redraws every miniature, one per frame, so slow phones stay responsive. */
 function draw() {
-  const canvases = grid.value?.querySelectorAll('canvas') ?? []
-  canvases.forEach((canvas, index) => drawMiniature(canvas, layers.value, overview.value[index] ?? null))
+  remaining = overview.value.length
+  if (!frame && remaining) frame = requestAnimationFrame(drawNext)
 }
+
+function drawNext() {
+  frame = 0
+  const canvas = grid.value?.querySelectorAll('canvas')[next]
+  if (canvas) drawMiniature(canvas, layers.value, overview.value[next] ?? null)
+  next = (next + 1) % 10
+  if (--remaining > 0) frame = requestAnimationFrame(drawNext)
+}
+
+onBeforeUnmount(() => cancelAnimationFrame(frame))
 
 defineExpose({ draw })
 </script>

@@ -21,10 +21,10 @@ function createRefractionMap() {
       const distance = Math.hypot(dx, dy) / LENS_CENTER
       const power = Math.max(0, 1 - distance) ** 2 * Math.cos(distance * 6.7) * 7
       const index = (y * LENS_SIZE + x) * 4
-      pixels.data.set(
-        [128 - dx * power, 128 - dy * power, 128, 255],
-        index,
-      )
+      pixels.data[index] = 128 - dx * power
+      pixels.data[index + 1] = 128 - dy * power
+      pixels.data[index + 2] = 128
+      pixels.data[index + 3] = 255
     }
   }
 
@@ -58,8 +58,10 @@ export function startPointerFlow(
   if (!displacement) return () => controller.abort()
   const displacementEffect = displacement
 
-  const mapUrl = createRefractionMap()
-  if (mapUrl) {
+  // Built on the first movement, so it never slows down the page load.
+  function prepareLens() {
+    if (map.hasAttribute('href')) return
+    const mapUrl = createRefractionMap()
     map.setAttribute('href', mapUrl)
     map.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', mapUrl)
   }
@@ -89,6 +91,7 @@ export function startPointerFlow(
   }
 
   function move(event: PointerEvent) {
+    prepareLens()
     const now = performance.now()
     const target = event.target
     if (target instanceof Element) {

@@ -16,29 +16,37 @@ const canvas = useTemplateRef<HTMLCanvasElement>('canvas')
 const avif = computed(() => import.meta.dev ? undefined : props.src.replace('.webp', '.avif'))
 
 let ripple: PaintingRipple | null = null
+let starting: Promise<void> | null = null
 
 function disposeRipple() {
   ripple?.dispose()
   ripple = null
+  starting = null
+}
+
+/** The effect copies the painting to the GPU, so it starts with the first touch and not with the page. */
+async function addWave(event: PointerEvent) {
+  starting ??= initialiseRipple()
+  await starting
+  ripple?.addWave(event)
 }
 
 async function initialiseRipple() {
-  disposeRipple()
   if (!props.motion || !image.value?.complete || !image.value.naturalWidth) return
   const { createRippleEffect } = await import('~/utils/painting/createRippleEffect')
   if (ripple || !props.motion || !canvas.value || !image.value?.naturalWidth) return
   ripple = createRippleEffect(canvas.value, image.value, props.focus)
 }
 
-watch(() => [props.motion, props.src, props.focus], initialiseRipple, { flush: 'post' })
+watch(() => [props.motion, props.src, props.focus], disposeRipple, { flush: 'post' })
 onBeforeUnmount(disposeRipple)
 </script>
 
 <template>
   <div
     class="relative h-[min(52svh,100vw)] w-full motion-safe:cursor-crosshair overflow-hidden bg-[#182e51] shadow-[0_16px_30px_-20px_#211d1990] md:h-auto md:aspect-[1.88]"
-    @pointermove="ripple?.addWave($event)"
-    @pointerdown="ripple?.addWave($event)"
+    @pointermove="addWave"
+    @pointerdown="addWave"
   >
     <picture>
       <source
@@ -53,7 +61,7 @@ onBeforeUnmount(disposeRipple)
         :style="{ objectPosition: `${focus * 100}% center` }"
         class="absolute inset-0 size-full object-cover"
         fetchpriority="high"
-        @load="initialiseRipple"
+        @load="disposeRipple"
       >
     </picture>
     <canvas

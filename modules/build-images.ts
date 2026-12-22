@@ -15,7 +15,7 @@ export default defineNuxtModule({
       await Promise.all([
         sharp(join(source, 'painting.webp')).resize(1200, 630).jpeg({ quality: 88 }).toFile(join(output, 'social.jpg')),
         ...paintings.map(file =>
-          sharp(join(source, file)).avif({ quality: 60 }).toFile(join(output, basename(file, '.webp') + '.avif')),
+          sharp(join(source, file)).avif({ quality: 50 }).toFile(join(output, basename(file, '.webp') + '.avif')),
         ),
       ])
     })

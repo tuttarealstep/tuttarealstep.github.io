@@ -30,7 +30,7 @@ useHead(() => ({
       <slot />
     </main>
     <SiteFooter />
-    <LazyFishSchool />
+    <LazyFishSchool hydrate-on-idle />
     <LazyPointerFlow
       v-if="motionEnabled"
       v-bind="pointerStrength"
