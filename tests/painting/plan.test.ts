@@ -51,6 +51,21 @@ test('events are painted once and at most daily', () => {
   assert.equal(planPainting([event], history, new Date('2026-12-21T20:00Z')), null)
 })
 
+test('private events are painted once and their ids are never saved', () => {
+  const at = (id: string, created_at: string) => ({ ...event, id, created_at, public: false })
+  const before = at('private-1', '2026-12-20T19:00Z')
+  const after = at('private-2', '2026-12-20T21:00Z')
+  const history: History = { ...empty, checked: '2026-12-19T20:00:00Z' }
+
+  const first = planPainting([event, before], history, now)!
+  assert.deepEqual(first.events, [event, before])
+  const saved = first.historyWith(first.scene.worlds[0]!)
+  assert.deepEqual(saved.seen, [event.id])
+
+  const second = planPainting([event, before, after], saved, new Date('2026-12-21T20:00Z'))!
+  assert.deepEqual(second.events, [after])
+})
+
 test('a trial replays the last active day in Rome', () => {
   const at = (id: string, created_at: string) => ({ ...event, id, created_at })
   const events = [at('a', '2026-12-10T22:59:00Z'), at('b', '2026-12-10T23:10:00Z'), at('c', '2026-12-11T21:00:00Z')]

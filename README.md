@@ -95,7 +95,7 @@ One step writes the scene, a second one paints it and a third reviews the result
 
 To paint locally, copy `.env.example` to `.env` and add your `OPENROUTER_API_KEY`.
 
-Private activity needs a fine-grained personal token with access to all repositories and only the "Metadata: read" permission. It cannot read the code. The workflow reads it from the `ACTIVITY_TOKEN` secret, and locally it is `GH_TOKEN` in `.env`. Without it the painting follows public activity only. From private repositories come the kind, number and time of the events, and the languages. Their releases and creation are left out.
+Private activity needs a fine-grained personal token with access to all repositories and only the "Metadata: read" permission. It cannot read the code. It is `ACTIVITY_TOKEN`, a secret in the workflow and a line of `.env` locally. If it is missing or GitHub refuses it, the painting follows public activity only. From private repositories come the kind, number and time of the events, and the languages. Their releases and creation are left out, and `state.json` never contains the ids of their events.
 
 | Command | What it does | Cost |
 | --- | --- | --- |

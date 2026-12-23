@@ -6,8 +6,9 @@ const REMEMBERED_PAINTINGS = 8
 
 /** What has already been painted, saved in state.json. */
 export type History = {
-  /** When GitHub was last checked for a painting, and the events of the day before it. */
+  /** When GitHub was last checked for a painting. */
   checked: string | null
+  /** The public events of the day before the check. The file is public, so private ids stay out. */
   seen: string[]
   /** The last published scenes, newest first. */
   recent: PaintedScene[]
@@ -47,7 +48,14 @@ function newEvents(events: GitHubEvent[], history: History, now: Date) {
   const lastCheck = history.checked ? Date.parse(history.checked) : now.getTime()
   // GitHub can publish events late, so look one day behind the last check.
   const since = Math.max(now.getTime() - 7 * DAY, lastCheck - DAY)
-  return events.filter(event => !seen.has(event.id) && Date.parse(event.created_at) >= since)
+  return events.filter((event) => {
+    const created = Date.parse(event.created_at)
+    if (created < since) return false
+    // Private ids are not saved, so the time of the last check tells what is new.
+    // A private event that GitHub reports late is lost, but none is painted twice.
+    if (!event.public) return created > lastCheck && created <= now.getTime()
+    return !seen.has(event.id)
+  })
 }
 
 /**
@@ -69,7 +77,9 @@ export function planPainting(events: GitHubEvent[], history: History, now: Date)
   const historyWith = (world: string): History => ({
     checked: now.toISOString(),
     // Older events are left out by the date, see newEvents.
-    seen: events.filter(event => Date.parse(event.created_at) >= now.getTime() - DAY).map(event => event.id),
+    seen: events
+      .filter(event => event.public && Date.parse(event.created_at) >= now.getTime() - DAY)
+      .map(event => event.id),
     recent: [{ ...details, world }, ...history.recent].slice(0, REMEMBERED_PAINTINGS),
   })
   return { scene, events: fresh, historyWith }

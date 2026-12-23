@@ -34,8 +34,9 @@ jobs:
       - run: npm run paint -- --publish
         env:
           CALENDAR_ONLY: ${{ github.event.schedule == '10 0 * * *' }}
+          GH_TOKEN: ${{ github.token }}
           # The personal token adds private activity. Without it only public events are read.
-          GH_TOKEN: ${{ secrets.ACTIVITY_TOKEN || github.token }}
+          ACTIVITY_TOKEN: ${{ secrets.ACTIVITY_TOKEN }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       - id: publish
         run: |
