@@ -1,5 +1,34 @@
 [
   {
+    "number": 3,
+    "title": "Moonlit Citadel Bridge",
+    "date": "2026-12-23",
+    "focus": 0.79,
+    "alt": "A watercolor painting shows a large stone castle atop a cliff at night under a full moon and cloudy sky, connected to land by a long arched bridge.",
+    "note": "The stone castle stands steady as the moon shines above a night of quiet, completed pull requests.",
+    "inspiration": [
+      "7 merged pull requests",
+      "7 opened pull requests",
+      "1 issue or comment",
+      "6 pushes",
+      "TypeScript",
+      "Vue"
+    ],
+    "palette": "cobalt",
+    "accent": {
+      "light": "#3362cc",
+      "dark": "#7c9adf"
+    },
+    "effects": [
+      {
+        "type": "snow",
+        "intensity": 0.4,
+        "density": 0.3,
+        "speed": 0.6
+      }
+    ]
+  },
+  {
     "number": 2,
     "title": "The Midnight Platform",
     "date": "2026-12-22",
