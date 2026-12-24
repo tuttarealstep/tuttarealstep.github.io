@@ -1,29 +1,24 @@
 {
-  "number": 3,
-  "title": "Moonlit Citadel Bridge",
-  "date": "2026-12-23",
-  "focus": 0.79,
-  "alt": "A watercolor painting shows a large stone castle atop a cliff at night under a full moon and cloudy sky, connected to land by a long arched bridge.",
-  "note": "The stone castle stands steady as the moon shines above a night of quiet, completed pull requests.",
+  "number": 4,
+  "title": "Yuletide Orbital Beacon",
+  "date": "2026-12-24",
+  "focus": 0.5,
+  "alt": "A red Christmas tree floats above Earth in space. The dark sky is filled with glowing stars and a large, full moon.",
+  "note": "A radiant geometric fir tree glows against the deep cosmos, bringing festive spirit to the silent Earth.",
   "inspiration": [
-    "7 merged pull requests",
-    "7 opened pull requests",
-    "1 issue or comment",
-    "6 pushes",
-    "TypeScript",
-    "Vue"
+    "Christmas Eve"
   ],
-  "palette": "cobalt",
+  "palette": "amber",
   "accent": {
-    "light": "#3362cc",
-    "dark": "#7c9adf"
+    "light": "#9b5927",
+    "dark": "#dea77c"
   },
   "effects": [
     {
-      "type": "snow",
-      "intensity": 0.4,
-      "density": 0.3,
-      "speed": 0.6
+      "type": "stars",
+      "intensity": 0.9,
+      "density": 0.8,
+      "speed": 0.5
     }
   ]
 }

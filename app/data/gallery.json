@@ -1,5 +1,29 @@
 [
   {
+    "number": 4,
+    "title": "Yuletide Orbital Beacon",
+    "date": "2026-12-24",
+    "focus": 0.5,
+    "alt": "A red Christmas tree floats above Earth in space. The dark sky is filled with glowing stars and a large, full moon.",
+    "note": "A radiant geometric fir tree glows against the deep cosmos, bringing festive spirit to the silent Earth.",
+    "inspiration": [
+      "Christmas Eve"
+    ],
+    "palette": "amber",
+    "accent": {
+      "light": "#9b5927",
+      "dark": "#dea77c"
+    },
+    "effects": [
+      {
+        "type": "stars",
+        "intensity": 0.9,
+        "density": 0.8,
+        "speed": 0.5
+      }
+    ]
+  },
+  {
     "number": 3,
     "title": "Moonlit Citadel Bridge",
     "date": "2026-12-23",
