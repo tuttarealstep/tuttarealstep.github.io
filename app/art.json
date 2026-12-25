@@ -1,23 +1,28 @@
 {
-  "number": 4,
-  "title": "Yuletide Orbital Beacon",
-  "date": "2026-12-24",
-  "focus": 0.5,
-  "alt": "A red Christmas tree floats above Earth in space. The dark sky is filled with glowing stars and a large, full moon.",
-  "note": "A radiant geometric fir tree glows against the deep cosmos, bringing festive spirit to the silent Earth.",
+  "number": 5,
+  "title": "Christmas Eve Path",
+  "date": "2026-12-25",
+  "focus": 1,
+  "alt": "An impasto oil painting of a snowy village at sunset. An old stone bridge spans a river beneath violet and amber clouds in the sky.",
+  "note": "A solitary traveler walks through the quiet snow toward the warmth of a glowing, decorated Christmas tree.",
   "inspiration": [
-    "Christmas Eve"
+    "Christmas",
+    "4 merged pull requests",
+    "5 opened pull requests",
+    "1 push",
+    "TypeScript",
+    "Vue"
   ],
   "palette": "amber",
   "accent": {
-    "light": "#9b5927",
-    "dark": "#dea77c"
+    "light": "#a75520",
+    "dark": "#e5a176"
   },
   "effects": [
     {
-      "type": "stars",
-      "intensity": 0.9,
-      "density": 0.8,
+      "type": "snow",
+      "intensity": 0.3,
+      "density": 0.2,
       "speed": 0.5
     }
   ]
