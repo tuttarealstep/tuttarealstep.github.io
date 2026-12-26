@@ -1,29 +1,20 @@
 {
-  "number": 5,
-  "title": "Christmas Eve Path",
-  "date": "2026-12-25",
-  "focus": 1,
-  "alt": "An impasto oil painting of a snowy village at sunset. An old stone bridge spans a river beneath violet and amber clouds in the sky.",
-  "note": "A solitary traveler walks through the quiet snow toward the warmth of a glowing, decorated Christmas tree.",
+  "number": 6,
+  "title": "Lanterns Among Ancient Ruins",
+  "date": "2026-12-26",
+  "focus": 0.48,
+  "alt": "A massive conifer tree growing through Roman-style stone ruins under a clear blue sky. Hanging lanterns are suspended from the tree's branches.",
+  "note": "Golden lanterns glow from the boughs of an ancient conifer emerging from the heart of weathered stone arches.",
   "inspiration": [
-    "Christmas",
-    "4 merged pull requests",
-    "5 opened pull requests",
-    "1 push",
-    "TypeScript",
-    "Vue"
+    "Santo Stefano in Italy",
+    "2 opened pull requests",
+    "5 pushes",
+    "TypeScript"
   ],
   "palette": "amber",
   "accent": {
-    "light": "#a75520",
-    "dark": "#e5a176"
+    "light": "#8b6523",
+    "dark": "#debb7c"
   },
-  "effects": [
-    {
-      "type": "snow",
-      "intensity": 0.3,
-      "density": 0.2,
-      "speed": 0.5
-    }
-  ]
+  "effects": []
 }

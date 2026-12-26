@@ -1,5 +1,25 @@
 [
   {
+    "number": 6,
+    "title": "Lanterns Among Ancient Ruins",
+    "date": "2026-12-26",
+    "focus": 0.48,
+    "alt": "A massive conifer tree growing through Roman-style stone ruins under a clear blue sky. Hanging lanterns are suspended from the tree's branches.",
+    "note": "Golden lanterns glow from the boughs of an ancient conifer emerging from the heart of weathered stone arches.",
+    "inspiration": [
+      "Santo Stefano in Italy",
+      "2 opened pull requests",
+      "5 pushes",
+      "TypeScript"
+    ],
+    "palette": "amber",
+    "accent": {
+      "light": "#8b6523",
+      "dark": "#debb7c"
+    },
+    "effects": []
+  },
+  {
     "number": 5,
     "title": "Christmas Eve Path",
     "date": "2026-12-25",
