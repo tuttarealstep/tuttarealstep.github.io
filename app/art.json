@@ -1,20 +1,18 @@
 {
-  "number": 6,
-  "title": "Lanterns Among Ancient Ruins",
-  "date": "2026-12-26",
-  "focus": 0.48,
-  "alt": "A massive conifer tree growing through Roman-style stone ruins under a clear blue sky. Hanging lanterns are suspended from the tree's branches.",
-  "note": "Golden lanterns glow from the boughs of an ancient conifer emerging from the heart of weathered stone arches.",
+  "number": 7,
+  "title": "Bridge Across The Canyon",
+  "date": "2026-12-27",
+  "focus": 0.5,
+  "alt": "An oil painting of a stone bridge being built over a deep canyon, featuring wooden scaffolding, blue banners, and a bright sky with white clouds.",
+  "note": "The stone bridge reaches across the canyon, mirroring the steady progress of pending pull requests.",
   "inspiration": [
-    "Santo Stefano in Italy",
-    "2 opened pull requests",
-    "5 pushes",
+    "6 opened pull requests",
     "TypeScript"
   ],
-  "palette": "amber",
+  "palette": "cobalt",
   "accent": {
-    "light": "#8b6523",
-    "dark": "#debb7c"
+    "light": "#2a6ea7",
+    "dark": "#7cb2de"
   },
   "effects": []
 }

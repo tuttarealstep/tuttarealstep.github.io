@@ -1,5 +1,23 @@
 [
   {
+    "number": 7,
+    "title": "Bridge Across The Canyon",
+    "date": "2026-12-27",
+    "focus": 0.5,
+    "alt": "An oil painting of a stone bridge being built over a deep canyon, featuring wooden scaffolding, blue banners, and a bright sky with white clouds.",
+    "note": "The stone bridge reaches across the canyon, mirroring the steady progress of pending pull requests.",
+    "inspiration": [
+      "6 opened pull requests",
+      "TypeScript"
+    ],
+    "palette": "cobalt",
+    "accent": {
+      "light": "#2a6ea7",
+      "dark": "#7cb2de"
+    },
+    "effects": []
+  },
+  {
     "number": 6,
     "title": "Lanterns Among Ancient Ruins",
     "date": "2026-12-26",
