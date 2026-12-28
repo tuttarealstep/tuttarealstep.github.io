@@ -1,18 +1,27 @@
 {
-  "number": 7,
-  "title": "Bridge Across The Canyon",
-  "date": "2026-12-27",
-  "focus": 0.5,
-  "alt": "An oil painting of a stone bridge being built over a deep canyon, featuring wooden scaffolding, blue banners, and a bright sky with white clouds.",
-  "note": "The stone bridge reaches across the canyon, mirroring the steady progress of pending pull requests.",
+  "number": 8,
+  "title": "Bridge Over Icy Chasm",
+  "date": "2026-12-28",
+  "focus": 0.36,
+  "alt": "A lone figure stands on a cliff before a stone bridge spanning a icy chasm under a moonlit, cloudy night sky.",
+  "note": "A lone figure pauses by the stone bridge as the merged pull requests unite the frozen landscape.",
   "inspiration": [
-    "6 opened pull requests",
-    "TypeScript"
+    "13 merged pull requests",
+    "5 opened pull requests",
+    "TypeScript",
+    "Vue"
   ],
   "palette": "cobalt",
   "accent": {
-    "light": "#2a6ea7",
-    "dark": "#7cb2de"
+    "light": "#236dae",
+    "dark": "#77b1e3"
   },
-  "effects": []
+  "effects": [
+    {
+      "type": "stars",
+      "intensity": 0.4,
+      "density": 0.3,
+      "speed": 0.5
+    }
+  ]
 }
