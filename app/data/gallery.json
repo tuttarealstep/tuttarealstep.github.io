@@ -1,5 +1,28 @@
 [
   {
+    "number": 9,
+    "title": "Koi Above The Clouds",
+    "date": "2026-12-29",
+    "focus": 0.36,
+    "alt": "Two large koi fish, one copper and one blue, form a circle in the sky above a sea of clouds and a looming, tall stone tower. A few birds fly by.",
+    "note": "Two metallic fish circle a stone tower, mirroring the fluid integration of new code into a central branch.",
+    "inspiration": [
+      "10 merged pull requests",
+      "10 opened pull requests",
+      "15 pushes",
+      "1 starred project",
+      "TypeScript",
+      "PowerShell",
+      "Vue"
+    ],
+    "palette": "amber",
+    "accent": {
+      "light": "#975b26",
+      "dark": "#deab7c"
+    },
+    "effects": []
+  },
+  {
     "number": 8,
     "title": "Bridge Over Icy Chasm",
     "date": "2026-12-28",
