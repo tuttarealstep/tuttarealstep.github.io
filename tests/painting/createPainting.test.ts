@@ -93,6 +93,14 @@ test('a rejected painting is repainted once, following the reviewer', async () =
   assert.match(requests[4]!.prompt!, /Add a Christmas tree/)
 })
 
+test('a painting with a defect is painted again even if its subject is right', async () => {
+  const withText = chatAnswer({ ...look, defects: 'contains text' })
+  const { requests, painting } = await paintWith(chatAnswer(direction), image, withText, chatAnswer(verdict), image, chatAnswer(look), chatAnswer(verdict))
+  assert.ok(!(painting instanceof Error))
+  assert.equal(requests.length, 7)
+  assert.match(requests[4]!.prompt!, /contains text/)
+})
+
 test('a caption with an invented version gives way to the description', async () => {
   const invented = chatAnswer({ ...verdict, note: 'The release of Rust 1.0' })
   const { painting } = await paintWith(chatAnswer(direction), image, chatAnswer(look), invented)

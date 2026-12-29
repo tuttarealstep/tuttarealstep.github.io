@@ -40,11 +40,11 @@ function verdictPrompt(brief: Brief, requested: string, look: Look) {
   return `A painter was asked for a painting for ${occasion}. Someone who did not know the request described the result. Compare the two.
 
 Requested main subject: ${requested}
-Description: ${JSON.stringify({ scene: look.alt, subject: look.subject, occasion: look.occasion, defects: look.defects })}
+Description: ${JSON.stringify({ scene: look.alt, subject: look.subject, occasion: look.occasion })}
 
 Answer in English as JSON with exactly these fields:
-- approved: false only if there are defects, ${brief.holiday ? `if nothing described belongs to ${brief.holiday}` : 'if nothing described resembles the requested subject'}, or if the request names a clear event, such as a meteor shower, that the description never mentions. The subject does not have to be the first thing described. Ignore everything else: numbers, colours, materials, place, movement and extra details.
-- problem: if rejected, one instruction for the painter that would fix it. Otherwise an empty string.
+- approved: false only if ${brief.holiday ? `nothing described belongs to ${brief.holiday}` : 'the thing or animal that was requested is not there'}, or if the request names a clear event, such as a meteor shower, that the description never mentions. Compare only what the subject is: a windmill for a windmill, a bell for a bell. A painting cannot move, so approve it even if the subject looks still, faces another way or is not doing what was requested. The description can be less precise than the request: a pink bird can be the requested heron, and a large fish the requested koi. A different thing is not it, such as an owl for a heron or a windmill for a lighthouse. The subject does not have to be the first thing described. Ignore everything else: numbers, colours, materials, place and extra details.
+- problem: if not approved, one instruction for the painter that would fix it. Otherwise an empty string.
 - title: the title on its museum label, from 2 to 5 words in title case, like "The Final Departure". Take it from what is described. No numbers, quotes, final period or words about GitHub and code.
 - note: one vivid sentence of at most 115 characters linking the subject, as it was described, to ${link}. It is a caption for visitors: name only things that are in the description, and never criticize the painting, mention the request or judge the work on GitHub. Never invent counts, numbers or versions, never call the activity digital, and do not write in the first person.`
 }
@@ -97,5 +97,7 @@ export async function reviewPainting(openRouter: OpenRouter, model: string, brie
   const verdict = parseVerdict(await openRouter.askJson(model, verdictPrompt(brief, requested, look)))
   // Numbers in a caption are always invented. The plain description is true.
   const note = /\d/.test(verdict.note) ? look.alt : verdict.note
+  // The model that compares sometimes forgives a defect, so it is not asked about them.
+  if (look.defects) return { ...look, ...verdict, note, approved: false, problem: `Avoid this defect: ${look.defects}.` }
   return { ...look, ...verdict, note }
 }
