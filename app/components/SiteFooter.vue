@@ -13,6 +13,12 @@
     >
       About
     </NuxtLink>
+    <NuxtLink
+      to="/privacy"
+      class="magnetic max-sm:order-5"
+    >
+      Privacy
+    </NuxtLink>
     <a
       href="https://x.com/tuttarealstep"
       class="magnetic inline-flex items-center gap-1"
