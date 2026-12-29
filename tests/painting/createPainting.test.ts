@@ -4,8 +4,9 @@ import sharp from 'sharp'
 import { chooseScene } from '../../scripts/painting/calendar.ts'
 import { createPainting, focusOn, selectModels } from '../../scripts/painting/createPainting.ts'
 import { numberFor } from '../../scripts/painting/gallery.ts'
-import { parseDirection } from '../../scripts/painting/direction.ts'
+import { directionPrompt, parseDirection } from '../../scripts/painting/direction.ts'
 import { createOpenRouter, type Fetch } from '../../scripts/painting/openrouter.ts'
+import { describeActivity, type GitHubEvent } from '../../scripts/painting/activity.ts'
 import { parseLook, parseVerdict } from '../../scripts/painting/review.ts'
 
 const brief = { date: '2026-12-25', ...chooseScene('2026-12-25') }
@@ -126,6 +127,18 @@ test('refused requests are retried once, other failures are not', async () => {
     assert.equal(calls, expectedCalls)
   }
   assert.throws(() => createOpenRouter(''), /OPENROUTER_API_KEY/)
+})
+
+test('the art director gets the subject, but no counts, projects or software', () => {
+  const pushes: GitHubEvent[] = ['1', '2', '3'].map(id => ({
+    id, type: 'PushEvent', public: true, created_at: '2026-12-11T21:00:00Z', repo: { name: 'secret-name' },
+  }))
+  const activity = describeActivity(pushes, [{ language: 'Rust' }])
+  const ordinary = { date: '2026-12-11', ...chooseScene('2026-12-12'), activity, subject: 'a windmill in a gale' }
+  const prompt = directionPrompt(ordinary, '')
+  for (const expected of ['a windmill in a gale', ordinary.palette!, ordinary.view, 'copper']) assert.ok(prompt.includes(expected))
+  assert.doesNotMatch(prompt, /3 push|secret-name|GitHub|Rust/)
+  assert.doesNotMatch(directionPrompt({ ...brief, activity }, ''), /weathered copper|supplied palette/)
 })
 
 test('the direction needs a place, a subject and a prompt', () => {

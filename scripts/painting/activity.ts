@@ -17,8 +17,10 @@ export type Activity = ReturnType<typeof describeActivity>
 type Kind = {
   one: string
   many: string
-  /** What the painter can turn it into. */
-  symbol: string
+  /** What it means. */
+  idea: string
+  /** What can carry the whole painting. Things and animals: with a traveller, every painting became the same one. */
+  subjects: string[]
   matches: (event: GitHubEvent) => boolean
   /** Private ones stay out: they would announce something not public yet. */
   publicOnly?: true
@@ -32,14 +34,30 @@ const kinds: Kind[] = [
   {
     one: 'release',
     many: 'releases',
-    symbol: 'a departure: a ship leaving harbour, a spaceship taking off, a balloon lifting off, a flock of birds taking flight',
+    idea: 'a departure',
+    subjects: [
+      'a spaceship lifting off',
+      'an airship slipping its moorings',
+      'a tall ship leaving harbour',
+      'a hot air balloon rising',
+      'an immense flock of birds taking flight',
+      'a whale breaching',
+    ],
     matches: event => event.type === 'ReleaseEvent',
     publicOnly: true,
   },
   {
     one: 'new project',
     many: 'new projects',
-    symbol: 'a beginning: an open gate, a sprout, the first lit window',
+    idea: 'a beginning',
+    subjects: [
+      'a seed splitting open, as large as a house',
+      'a lighthouse lit for the first time',
+      'a gate opening for the first time',
+      'a phoenix rising from its nest',
+      'the first fire in a great forge',
+      'a giant flower opening',
+    ],
     matches: event => event.type === 'PublicEvent'
       || (event.type === 'CreateEvent' && event.payload?.ref_type === 'repository'),
     publicOnly: true,
@@ -47,42 +65,89 @@ const kinds: Kind[] = [
   {
     one: 'merged pull request',
     many: 'merged pull requests',
-    symbol: 'a joining: a bridge, streams or paths that meet',
+    idea: 'a joining',
+    subjects: [
+      'a bridge whose two halves meet',
+      'two rivers of different colours that merge',
+      'two trees with braided trunks',
+      'two airships docking in the sky',
+      'two moons eclipsing each other',
+      'two giant koi circling into one ring',
+    ],
     matches: event => isPull(event, 'merged'),
   },
   {
     one: 'opened pull request',
     many: 'opened pull requests',
-    symbol: 'something under construction: scaffolding, an unfinished stair, a half-built boat',
+    idea: 'something under construction',
+    subjects: [
+      'the bare ribs of a ship on the slipway',
+      'a giant nest being woven by birds',
+      'a half-built tower with wooden cranes',
+      'an airship in its hangar, half covered in cloth',
+      'a great clock with its wheels in the open',
+      'a giant shell growing its spiral',
+    ],
     matches: event => isPull(event, 'opened'),
   },
   {
     one: 'code review',
     many: 'code reviews',
-    symbol: 'someone looking closely: a lamp held up, a figure at a telescope',
+    idea: 'someone looking closely',
+    subjects: [
+      'a giant telescope turning to the sky',
+      'a lighthouse sweeping the dark with its beam',
+      'an owl with enormous eyes',
+      'a diving bell lighting the deep',
+      'an old observatory opening its dome',
+      'a heron still over the water',
+    ],
     matches: event => event.type === 'PullRequestReviewEvent',
   },
   {
     one: 'issue or comment',
     many: 'issues and comments',
-    symbol: 'a conversation: birds on a wire, figures around a fire',
+    idea: 'a conversation',
+    subjects: [
+      'two colossal statues face to face',
+      'two lighthouses signalling to each other',
+      'a ring of birds on bare branches',
+      'a great bell in full swing',
+      'two whales circling',
+      'a bonfire in a ring of standing stones',
+    ],
     matches: event => ['IssuesEvent', 'IssueCommentEvent', 'PullRequestReviewCommentEvent'].includes(event.type),
   },
   {
     one: 'push',
     many: 'pushes',
-    symbol: 'movement: a traveller on the way, a river, wind, running clouds',
+    idea: 'movement',
+    subjects: [
+      'a sailing ship leaning into the wind',
+      'a comet crossing the sky',
+      'a herd of wild horses',
+      'a whale swimming through the clouds',
+      'a caravan of beetles as large as houses',
+      'a windmill in a gale',
+      'a school of giant manta rays',
+    ],
     matches: event => event.type === 'PushEvent',
   },
   {
     one: 'starred project',
     many: 'starred projects',
-    symbol: 'one star or lamp brighter than the others',
+    idea: 'one light brighter than the others',
+    subjects: [
+      'a single star reflected in still water',
+      'a giant firefly over a dark forest',
+      'a crystal lit from inside',
+      'a comet hanging over the sea',
+    ],
     matches: event => event.type === 'WatchEvent',
   },
 ]
 
-/** Leaves out what has no symbol, such as a new branch, and the private events that must stay private. */
+/** Leaves out what has no subjects, such as a new branch, and the private events that must stay private. */
 export function isPaintable(event: GitHubEvent) {
   return kinds.some(({ matches, publicOnly }) => matches(event) && (event.public || !publicOnly))
 }
@@ -90,7 +155,7 @@ export function isPaintable(event: GitHubEvent) {
 /** A material or colour for the main language, so projects leave a trace. */
 const materials: Record<string, string> = {
   'Rust': 'weathered copper and oxidised iron',
-  'TypeScript': 'deep cobalt blue on domes, sails or banners',
+  'TypeScript': 'deep cobalt blue',
   'JavaScript': 'warm yellow lamplight',
   'Vue': 'fresh green leaves',
   'Python': 'reeds and winding water',
@@ -136,9 +201,9 @@ function withoutRepeats(events: GitHubEvent[]) {
 /** Turns raw events into elements the art director can paint. */
 export function describeActivity(events: GitHubEvent[], repositories: Repository[] = []) {
   const unique = withoutRepeats(events)
-  const elements = kinds.flatMap(({ one, many, symbol, matches }) => {
+  const elements = kinds.flatMap(({ one, many, idea, subjects, matches }) => {
     const count = unique.filter(matches).length
-    return count ? [{ what: `${count} ${count === 1 ? one : many}`, symbol }] : []
+    return count ? [{ what: `${count} ${count === 1 ? one : many}`, idea, subjects }] : []
   })
   const languages = mostCommon(repositories.flatMap(({ language }) => language ?? []))
   return {

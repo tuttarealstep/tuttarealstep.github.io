@@ -37,14 +37,14 @@ const worlds = [
   'a desert observatory',
   'a storm at sea',
   'a nocturnal garden',
-  'a railway crossing a canyon',
+  'a canyon with a turquoise river',
   'volcanic islands',
   'a village in the hills',
   'a lighthouse on a rocky coast',
   'a terraced vineyard',
   'a harbour with fishing boats',
   'an old library with tall windows',
-  'a train station in the rain',
+  'a glasshouse in the rain',
   'a waterfall in a forest',
   'a desert planet with giant dunes and two suns',
   'a spaceport carved into red cliffs',
@@ -85,6 +85,30 @@ export const media = [
   'acrylic painting with expressive palette knife texture',
 ]
 
+/** Few colours each. Left alone, the painter always goes back to blue shadows and an orange sunset. */
+const palettes = [
+  'deep black, copper and pale blue',
+  'bone white, soot black and a single vermilion red',
+  'moss green, ochre and cream',
+  'midnight blue, silver and lemon yellow',
+  'terracotta, sage green and chalk white',
+  'burgundy, dusty pink and near black',
+  'turquoise, sand and rust red',
+  'violet grey, mustard and ivory',
+  'emerald, black and old gold',
+  'pearl grey, coral and dark teal',
+]
+
+const views = [
+  'from slightly below, the subject against the sky',
+  'in profile, moving across the picture',
+  'from high above, with the land spread out under the subject',
+  'frontal and symmetrical, like an altarpiece',
+  'framed by a dark opening in the foreground',
+  'the subject rising on a strong diagonal',
+  'the subject alone and bright in a great open space',
+]
+
 /** Gregorian Easter, with the Meeus/Jones/Butcher algorithm and its usual letters. */
 function easterSunday(year: number) {
   const a = year % 19
@@ -123,7 +147,7 @@ function moonOn(date: string) {
 }
 
 /** Up to `count` random items, avoiding recent ones but never more than half of the list. */
-function pickFresh(items: string[], recent: string[], count: number, random: () => number) {
+export function pickFresh(items: string[], recent: (string | null | undefined)[], count: number, random = Math.random) {
   const avoid = recent.slice(0, Math.floor(items.length / 2))
   const fresh = items.filter(item => !avoid.includes(item))
   const picked: string[] = []
@@ -141,7 +165,7 @@ const PROPOSED_WORLDS = 3
 /** What to paint on `date` (YYYY-MM-DD). `recent` holds the last scenes, newest first. */
 export function chooseScene(
   date: string,
-  recent: { world: string, medium: string }[] = [],
+  recent: { world: string, medium: string, palette?: string | null, view?: string }[] = [],
   random = Math.random,
 ) {
   const holiday = holidayOn(date)
@@ -151,6 +175,9 @@ export function chooseScene(
     moon: moonOn(date),
     holiday,
     medium: pickFresh(media, recent.map(scene => scene.medium), 1, random)[0]!,
+    // A holiday has its own colours.
+    palette: holiday ? null : pickFresh(palettes, recent.map(scene => scene.palette), 1, random)[0]!,
+    view: pickFresh(views, recent.map(scene => scene.view), 1, random)[0]!,
     worlds: pickFresh(subjects, recent.map(scene => scene.world), PROPOSED_WORLDS, random),
   }
 }

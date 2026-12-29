@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { chooseScene, media } from '../../scripts/painting/calendar.ts'
-import { lastActiveDay, planPainting, type History } from '../../scripts/painting/plan.ts'
+import { describeActivity } from '../../scripts/painting/activity.ts'
+import { chooseSubject, lastActiveDay, planPainting, type History } from '../../scripts/painting/plan.ts'
 
 const now = new Date('2026-12-20T20:00Z')
 const empty: History = { checked: null, seen: [], recent: [] }
@@ -32,7 +33,7 @@ test('Christmas week changes once a day and clears the theme after Santo Stefano
     const plan = planPainting([], history, time)
     assert.ok(plan)
     assert.equal(Boolean(plan.scene.holiday), day <= 26)
-    history = plan.historyWith(plan.scene.worlds[0]!)
+    history = plan.historyWith({ world: plan.scene.worlds[0]! })
     assert.equal(planPainting([], history, time), null)
   }
   assert.equal(planPainting([], history, new Date('2026-12-28T00:10Z')), null)
@@ -45,7 +46,7 @@ test('dates follow Rome, not UTC', () => {
 
 test('events are painted once and at most daily', () => {
   const { events, scene, historyWith } = planPainting([event], empty, now)!
-  const history = historyWith(scene.worlds[0]!)
+  const history = historyWith({ world: scene.worlds[0]! })
   assert.deepEqual(events, [event])
   assert.equal(planPainting([{ ...event, id: '2' }], history, now), null)
   assert.equal(planPainting([event], history, new Date('2026-12-21T20:00Z')), null)
@@ -59,7 +60,7 @@ test('private events are painted once and their ids are never saved', () => {
 
   const first = planPainting([event, before], history, now)!
   assert.deepEqual(first.events, [event, before])
-  const saved = first.historyWith(first.scene.worlds[0]!)
+  const saved = first.historyWith({ world: first.scene.worlds[0]! })
   assert.deepEqual(saved.seen, [event.id])
 
   const second = planPainting([event, before, after], saved, new Date('2026-12-21T20:00Z'))!
@@ -78,18 +79,24 @@ test('the moon follows the real calendar', () => {
   assert.match(chooseScene('2026-08-12').moon, /new moon/)
 })
 
-test('subjects and media do not come back for a while', () => {
+test('subjects, places, colours and media do not come back for a while', () => {
   let history = empty
   for (let day = 1; day <= 40; day++) {
     const time = new Date(Date.UTC(2027, 1, day, 20))
     const plan = planPainting([{ ...event, id: String(day), created_at: time.toISOString() }], history, time)!
-    // Holidays have their own short list of subjects.
+    const activity = describeActivity([{ ...event, type: 'PushEvent' }])
+    const subject = chooseSubject({ ...plan.scene, activity }, history.recent)
+    // Holidays have their own places, and are the subject themselves.
+    assert.equal(Boolean(subject), !plan.scene.holiday)
+    assert.equal(Boolean(plan.scene.palette), !plan.scene.holiday)
     if (!plan.scene.holiday) {
       assert.ok(!history.recent.slice(0, 3).some(scene => scene.medium === plan.scene.medium))
+      assert.ok(!history.recent.slice(0, 3).some(scene => scene.view === plan.scene.view || scene.subject === subject))
+      assert.ok(!history.recent.slice(0, 5).some(scene => scene.palette === plan.scene.palette))
       assert.equal(new Set(plan.scene.worlds).size, 3)
       assert.ok(!history.recent.some(scene => plan.scene.worlds.includes(scene.world)))
     }
-    history = plan.historyWith(plan.scene.worlds.at(-1)!)
+    history = plan.historyWith({ world: plan.scene.worlds.at(-1)!, subject })
   }
   assert.equal(history.recent.length, 8)
 })

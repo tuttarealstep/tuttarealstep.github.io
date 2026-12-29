@@ -34,12 +34,17 @@ This is the entry for the merged pull requests:
 {
   one: 'merged pull request',
   many: 'merged pull requests',
-  symbol: 'a joining: a bridge, streams or paths that meet',
+  idea: 'a joining',
+  subjects: [
+    'a bridge whose two halves meet',
+    'two rivers of different colours that merge',
+    // ...
+  ],
   matches: event => isPull(event, 'merged'),
 }
 ```
 
-You can try it here. The drawing is a simple sketch, but the words below it are the ones my script sends to the model.
+You can try it here. The drawing is a simple sketch, but the words below it come from the same list that my script uses.
 
 ::painting-sketch
 ::

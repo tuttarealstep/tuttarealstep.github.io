@@ -1,6 +1,6 @@
 <!--
   ::painting-sketch in an article. The reader chooses some activity and sees what the
-  painter would be asked for. The words come from the same code that runs every evening.
+  painter could be asked for. The words come from the same code that runs every evening.
 -->
 <script setup lang="ts">
 import { describeActivity, type GitHubEvent } from '~~/scripts/painting/activity'
@@ -194,7 +194,7 @@ const bridge = computed(() => {
         :key="element.what"
       >
         <dt>{{ element.what }}</dt>
-        <dd>{{ element.symbol }}</dd>
+        <dd>{{ element.idea }}, for example {{ element.subjects[0] }}</dd>
       </div>
       <div>
         <dt>{{ language }}</dt>

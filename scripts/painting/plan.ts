@@ -1,5 +1,5 @@
 import type { Activity, GitHubEvent } from './activity.ts'
-import { chooseScene, type Scene } from './calendar.ts'
+import { chooseScene, pickFresh, type Scene } from './calendar.ts'
 
 const DAY = 86_400_000
 const REMEMBERED_PAINTINGS = 8
@@ -14,16 +14,25 @@ export type History = {
   recent: PaintedScene[]
 }
 
-/** A published scene, with the place the art director chose. */
-type PaintedScene = Omit<Scene, 'worlds'> & { date: string, world: string }
+/** What changes from one painting to the next: the place the art director chose and the subject it received. */
+type Painted = { world: string, subject?: string }
+
+/** A published scene. The oldest ones have no palette and view. */
+type PaintedScene = Omit<Scene, 'worlds' | 'palette' | 'view'> & Partial<Pick<Scene, 'palette' | 'view'>> & Painted & { date: string }
 
 /** Everything the models are told. Without new activity only the calendar speaks. */
-export type Brief = Scene & { date: string, activity?: Activity }
+export type Brief = Scene & { date: string, activity?: Activity, subject?: string }
 
 const romeDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' })
 
 export function dateInRome(time: Date) {
   return romeDate.format(time)
+}
+
+/** A subject for the most memorable thing that happened. On holidays the holiday is the subject. */
+export function chooseSubject(brief: Brief, recent: { subject?: string }[] = [], random = Math.random) {
+  if (brief.holiday || !brief.activity?.elements.length) return undefined
+  return pickFresh(brief.activity.elements[0]!.subjects, recent.map(scene => scene.subject), 1, random)[0]
 }
 
 /** The facts behind a painting, as shown in the gallery. */
@@ -62,7 +71,7 @@ function newEvents(events: GitHubEvent[], history: History, now: Date) {
  * Decides whether today deserves a new painting: at most one a day, when there
  * is new activity, on a holiday, or on the day after one to clear its theme.
  * Returns the scene, the events behind it and a function that gives the history
- * to save afterwards, once the place is known.
+ * to save afterwards, once the place and the subject are known.
  */
 export function planPainting(events: GitHubEvent[], history: History, now: Date) {
   const date = dateInRome(now)
@@ -74,13 +83,13 @@ export function planPainting(events: GitHubEvent[], history: History, now: Date)
   if (!fresh.length && !scene.holiday && !last?.holiday) return null
 
   const { worlds: _worlds, ...details } = scene
-  const historyWith = (world: string): History => ({
+  const historyWith = (painted: Painted): History => ({
     checked: now.toISOString(),
     // Older events are left out by the date, see newEvents.
     seen: events
       .filter(event => event.public && Date.parse(event.created_at) >= now.getTime() - DAY)
       .map(event => event.id),
-    recent: [{ ...details, world }, ...history.recent].slice(0, REMEMBERED_PAINTINGS),
+    recent: [{ ...details, ...painted }, ...history.recent].slice(0, REMEMBERED_PAINTINGS),
   })
   return { scene, events: fresh, historyWith }
 }

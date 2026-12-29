@@ -8,7 +8,7 @@ import { readJson, writeJson } from './painting/files.ts'
 import { addToGallery } from './painting/gallery.ts'
 import { fetchEvents, fetchRepositories } from './painting/github.ts'
 import { createOpenRouter } from './painting/openrouter.ts'
-import { dateInRome, lastActiveDay, planPainting, type Brief, type History } from './painting/plan.ts'
+import { chooseSubject, dateInRome, lastActiveDay, planPainting, type Brief, type History } from './painting/plan.ts'
 
 const ART_FILE = 'app/art.json'
 const PAINTING_FILE = 'public/painting.webp'
@@ -47,13 +47,14 @@ async function today(publish: boolean) {
   if (!plan) return console.log('Nothing new to paint today.')
 
   const brief: Brief = { ...plan.scene, activity: await activityOf(plan.events) }
+  brief.subject = chooseSubject(brief, history.recent)
   print(brief)
   if (!publish) return console.log('Plan only. Add --publish to paint it.')
 
   const { webp, art, world } = await paint(brief)
   await writeFile(PAINTING_FILE, webp)
   await writeJson(ART_FILE, await addToGallery(webp, art))
-  await writeJson(STATE_FILE, plan.historyWith(world))
+  await writeJson(STATE_FILE, plan.historyWith({ world, subject: brief.subject }))
 }
 
 const { values: options } = parseArgs({
@@ -71,7 +72,8 @@ const calendarBrief: Brief = { date, ...chooseScene(date) }
 if (options.preview) {
   // Without a date, a trial uses the last day with real GitHub activity.
   const activity = options.date ? undefined : await activityOf(lastActiveDay(await fetchEvents()))
-  await preview({ ...calendarBrief, activity })
+  const brief: Brief = { ...calendarBrief, activity }
+  await preview({ ...brief, subject: chooseSubject(brief) })
 }
 else if (options.date) print(calendarBrief)
 else await today(options.publish)

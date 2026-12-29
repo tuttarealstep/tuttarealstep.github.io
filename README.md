@@ -110,9 +110,9 @@ Private activity needs a fine-grained personal token with access to all reposito
 
 The files in `scripts/painting/`, in the order they are used:
 
-1. `calendar.ts` chooses the holiday, technique and moon phase, and proposes three places. Add dates and places here.
-2. `github.ts` reads the events, and `activity.ts` turns them into things to paint. Each kind of activity has a symbol and each language a material. Repository names never reach the models.
-3. `plan.ts` decides whether today needs a new painting. It remembers the last eight in `state.json` to avoid repeating itself.
+1. `calendar.ts` chooses the holiday, technique, moon phase, colours and view, and proposes three places. Add dates and places here.
+2. `github.ts` reads the events, and `activity.ts` turns them into things to paint. Each kind of activity has a list of subjects and each language a material. Repository names never reach the models.
+3. `plan.ts` decides whether today needs a new painting and picks its subject. It remembers the last eight in `state.json` to avoid repeating itself.
 4. `direction.ts` holds the prompt, where the model also chooses one of the places, and checks the answer before the image is paid for.
 5. `review.ts` checks the finished painting. The model that describes it also chooses the colour and the effects of the site, and `style.ts` takes the exact shade from the image. First a model describes it without knowing what was asked, then the description is compared with the request. The title, the caption, the alternative text and the crop on phones (`focus`) come from here.
 6. `createPainting.ts` puts the steps together and converts the image to WebP.
