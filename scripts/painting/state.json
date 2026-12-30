@@ -1,9 +1,18 @@
 {
-  "checked": "2026-12-29T20:21:23.759Z",
-  "seen": [
-    "25280640185"
-  ],
+  "checked": "2026-12-30T20:20:37.528Z",
+  "seen": [],
   "recent": [
+    {
+      "date": "2026-12-30",
+      "season": "winter",
+      "moon": "last quarter",
+      "holiday": null,
+      "medium": "egg tempera painting with fine detail",
+      "palette": "burgundy, dusty pink and near black",
+      "view": "framed by a dark opening in the foreground",
+      "world": "an alien valley under a ringed planet",
+      "subject": "two moons eclipsing each other"
+    },
     {
       "date": "2026-12-29",
       "season": "winter",
@@ -63,14 +72,6 @@
       "holiday": null,
       "medium": "transparent watercolor painting on cold pressed paper",
       "world": "a citadel carved into a mountain"
-    },
-    {
-      "date": "2026-12-22",
-      "season": "winter",
-      "moon": "full moon",
-      "holiday": null,
-      "medium": "atmospheric ink wash painting",
-      "world": "a train station in the rain"
     }
   ]
 }

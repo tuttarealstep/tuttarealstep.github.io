@@ -1,23 +1,27 @@
 {
-  "number": 9,
-  "title": "Koi Above The Clouds",
-  "date": "2026-12-29",
-  "focus": 0.36,
-  "alt": "Two large koi fish, one copper and one blue, form a circle in the sky above a sea of clouds and a looming, tall stone tower. A few birds fly by.",
-  "note": "Two metallic fish circle a stone tower, mirroring the fluid integration of new code into a central branch.",
+  "number": 10,
+  "title": "The Mechanical Celestial Sphere",
+  "date": "2026-12-30",
+  "focus": 0.5,
+  "alt": "A mechanical sphere floats over a valley with crystal spires. In the night sky, there is a giant ringed planet and distant, glittering stars.",
+  "note": "The floating mechanical sphere reflects the intricate alignment achieved by merged pull requests.",
   "inspiration": [
-    "10 merged pull requests",
-    "10 opened pull requests",
-    "15 pushes",
-    "1 starred project",
+    "24 merged pull requests",
+    "37 opened pull requests",
+    "5 issues and comments",
+    "18 pushes",
     "TypeScript",
+    "Python",
     "PowerShell",
     "Vue"
   ],
   "palette": "amber",
-  "accent": {
-    "light": "#975b26",
-    "dark": "#deab7c"
-  },
-  "effects": []
+  "effects": [
+    {
+      "type": "stars",
+      "intensity": 0.8,
+      "density": 0.5,
+      "speed": 0.5
+    }
+  ]
 }
