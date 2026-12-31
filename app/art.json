@@ -1,27 +1,28 @@
 {
-  "number": 10,
-  "title": "The Mechanical Celestial Sphere",
-  "date": "2026-12-30",
-  "focus": 0.5,
-  "alt": "A mechanical sphere floats over a valley with crystal spires. In the night sky, there is a giant ringed planet and distant, glittering stars.",
-  "note": "The floating mechanical sphere reflects the intricate alignment achieved by merged pull requests.",
+  "number": 11,
+  "title": "Amber Phoenix At Night",
+  "date": "2026-12-31",
+  "focus": 0.57,
+  "alt": "A bird-shaped paper lantern glows amber in a blue willow tree at night. A bright crescent moon shines in the upper left corner of the dark sky.",
+  "note": "The glowing phoenix lantern casts a warm light, signaling the arrival of the new year beneath a crescent moon.",
   "inspiration": [
-    "24 merged pull requests",
-    "37 opened pull requests",
-    "5 issues and comments",
-    "18 pushes",
-    "TypeScript",
-    "Python",
-    "PowerShell",
-    "Vue"
+    "New Year's Eve",
+    "8 merged pull requests",
+    "4 opened pull requests",
+    "2 issues and comments",
+    "PowerShell"
   ],
   "palette": "amber",
+  "accent": {
+    "light": "#9e5619",
+    "dark": "#e9a872"
+  },
   "effects": [
     {
-      "type": "stars",
-      "intensity": 0.8,
-      "density": 0.5,
-      "speed": 0.5
+      "type": "embers",
+      "intensity": 0.7,
+      "density": 0.4,
+      "speed": 0.6
     }
   ]
 }

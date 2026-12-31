@@ -1,7 +1,17 @@
 {
-  "checked": "2026-12-30T20:20:37.528Z",
+  "checked": "2026-12-31T00:33:24.236Z",
   "seen": [],
   "recent": [
+    {
+      "date": "2026-12-31",
+      "season": "winter",
+      "moon": "last quarter",
+      "holiday": "New Year's Eve",
+      "medium": "opaque gouache painting in layered planes",
+      "palette": null,
+      "view": "from slightly below, the subject against the sky",
+      "world": "a nocturnal garden"
+    },
     {
       "date": "2026-12-30",
       "season": "winter",
@@ -64,14 +74,6 @@
       "holiday": "Christmas Eve",
       "medium": "oil painting with broad broken brushwork",
       "world": "a space station above a blue planet"
-    },
-    {
-      "date": "2026-12-23",
-      "season": "winter",
-      "moon": "full moon",
-      "holiday": null,
-      "medium": "transparent watercolor painting on cold pressed paper",
-      "world": "a citadel carved into a mountain"
     }
   ]
 }
