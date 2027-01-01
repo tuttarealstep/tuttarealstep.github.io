@@ -1,27 +1,29 @@
 {
-  "number": 11,
-  "title": "Amber Phoenix At Night",
-  "date": "2026-12-31",
-  "focus": 0.57,
-  "alt": "A bird-shaped paper lantern glows amber in a blue willow tree at night. A bright crescent moon shines in the upper left corner of the dark sky.",
-  "note": "The glowing phoenix lantern casts a warm light, signaling the arrival of the new year beneath a crescent moon.",
+  "number": 12,
+  "title": "Midnight Bell Over Village",
+  "date": "2027-01-01",
+  "focus": 0.75,
+  "alt": "A watercolor of a large dark bell with a gold ribbon, hanging against a night sky with a crescent moon over a small, lit-up village in winter.",
+  "note": "A dark bell rings out across the snowy village to signal the start of the new year under a crescent moon.",
   "inspiration": [
-    "New Year's Eve",
-    "8 merged pull requests",
-    "4 opened pull requests",
-    "2 issues and comments",
-    "PowerShell"
+    "New Year",
+    "18 merged pull requests",
+    "31 opened pull requests",
+    "7 issues and comments",
+    "Vue",
+    "PowerShell",
+    "TypeScript"
   ],
-  "palette": "amber",
+  "palette": "cobalt",
   "accent": {
-    "light": "#9e5619",
-    "dark": "#e9a872"
+    "light": "#3362cc",
+    "dark": "#7c9bde"
   },
   "effects": [
     {
-      "type": "embers",
-      "intensity": 0.7,
-      "density": 0.4,
+      "type": "snow",
+      "intensity": 0.5,
+      "density": 0.3,
       "speed": 0.6
     }
   ]

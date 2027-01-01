@@ -1,5 +1,35 @@
 [
   {
+    "number": 12,
+    "title": "Midnight Bell Over Village",
+    "date": "2027-01-01",
+    "focus": 0.75,
+    "alt": "A watercolor of a large dark bell with a gold ribbon, hanging against a night sky with a crescent moon over a small, lit-up village in winter.",
+    "note": "A dark bell rings out across the snowy village to signal the start of the new year under a crescent moon.",
+    "inspiration": [
+      "New Year",
+      "18 merged pull requests",
+      "31 opened pull requests",
+      "7 issues and comments",
+      "Vue",
+      "PowerShell",
+      "TypeScript"
+    ],
+    "palette": "cobalt",
+    "accent": {
+      "light": "#3362cc",
+      "dark": "#7c9bde"
+    },
+    "effects": [
+      {
+        "type": "snow",
+        "intensity": 0.5,
+        "density": 0.3,
+        "speed": 0.6
+      }
+    ]
+  },
+  {
     "number": 11,
     "title": "Amber Phoenix At Night",
     "date": "2026-12-31",
