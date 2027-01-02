@@ -1,5 +1,24 @@
 [
   {
+    "number": 13,
+    "title": "The Anchored Span",
+    "date": "2027-01-02",
+    "focus": 0.5,
+    "alt": "A weathered wooden bridge connects two rocky cliffs above a misty landscape. In the background, a massive island floats with waterfalls and buildings.",
+    "note": "A weathered wooden bridge spans the mist to represent the union of work from merged pull requests.",
+    "inspiration": [
+      "44 merged pull requests",
+      "37 opened pull requests",
+      "19 issues and comments",
+      "8 pushes",
+      "Vue",
+      "PowerShell",
+      "TypeScript"
+    ],
+    "palette": "teal",
+    "effects": []
+  },
+  {
     "number": 12,
     "title": "Midnight Bell Over Village",
     "date": "2027-01-01",

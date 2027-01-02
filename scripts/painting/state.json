@@ -1,7 +1,18 @@
 {
-  "checked": "2027-01-01T00:37:44.514Z",
+  "checked": "2027-01-02T05:58:37.454Z",
   "seen": [],
   "recent": [
+    {
+      "date": "2027-01-02",
+      "season": "winter",
+      "moon": "waning crescent",
+      "holiday": null,
+      "medium": "atmospheric ink wash painting",
+      "palette": "emerald, black and old gold",
+      "view": "the subject rising on a strong diagonal",
+      "world": "a floating city",
+      "subject": "a bridge whose two halves meet"
+    },
     {
       "date": "2027-01-01",
       "season": "winter",
@@ -68,14 +79,6 @@
       "holiday": "Santo Stefano in Italy",
       "medium": "egg tempera painting with fine detail",
       "world": "a colossal golden tree above a ruined kingdom"
-    },
-    {
-      "date": "2026-12-25",
-      "season": "winter",
-      "moon": "full moon",
-      "holiday": "Christmas",
-      "medium": "acrylic painting with expressive palette knife texture",
-      "world": "an Italian village on a snowy Christmas night"
     }
   ]
 }
